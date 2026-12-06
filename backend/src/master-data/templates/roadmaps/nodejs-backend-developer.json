@@ -1,0 +1,96 @@
+{
+  "roleSlug": "nodejs-backend-developer",
+  "title": "Node.js Backend Developer - Master Track",
+  "description": "Structured backend engineering track covering JavaScript, Node.js internals, Express APIs, MongoDB, authentication, caching, and deployment.",
+  "version": 1,
+  "roadmapItems": [
+    {
+      "order": 1,
+      "type": "TOPIC",
+      "skillSlug": "javascript",
+      "title": "Modern JavaScript & Async Foundations",
+      "description": "Scope, closures, promises, async/await, ES modules, and error propagation.",
+      "estimatedHours": 25,
+      "aiReason": "Essential language foundation before building server-side applications."
+    },
+    {
+      "order": 2,
+      "type": "TOPIC",
+      "skillSlug": "typescript",
+      "title": "TypeScript for Type-Safe Backends",
+      "description": "Interfaces, generics, type narrowing, utility types, and strict tsconfig practices.",
+      "estimatedHours": 20,
+      "aiReason": "Ensures contract safety across controllers, services, and database models."
+    },
+    {
+      "order": 3,
+      "type": "TOPIC",
+      "skillSlug": "nodejs",
+      "title": "Node.js Runtime, Event Loop & Streams",
+      "description": "Event loop phases, non-blocking I/O, buffers, streams, and process management.",
+      "estimatedHours": 25,
+      "aiReason": "Core runtime mechanics required to write high-throughput backend services."
+    },
+    {
+      "order": 4,
+      "type": "TOPIC",
+      "skillSlug": "expressjs",
+      "title": "Express.js Routing, Middleware & Validation",
+      "description": "Router composition, middleware pipelines, request validation, and centralized error handlers.",
+      "estimatedHours": 20,
+      "aiReason": "Primary framework skills for structuring maintainable HTTP services."
+    },
+    {
+      "order": 5,
+      "type": "TOPIC",
+      "skillSlug": "rest-api",
+      "title": "RESTful API Design & HTTP Semantics",
+      "description": "Resource modeling, HTTP methods, status codes, pagination, and API versioning.",
+      "estimatedHours": 15,
+      "aiReason": "Produces predictable, industry-standard API contracts for web and mobile clients."
+    },
+    {
+      "order": 6,
+      "type": "TOPIC",
+      "skillSlug": "mongodb",
+      "title": "MongoDB & Mongoose Data Modeling",
+      "description": "Schema design, indexing, aggregation pipelines, transactions, and query optimization.",
+      "estimatedHours": 25,
+      "aiReason": "Persistent storage mastery for document-oriented production workloads."
+    },
+    {
+      "order": 7,
+      "type": "PROJECT",
+      "title": "RESTful Task & Auth API Service",
+      "description": "Build a typed Express + MongoDB service with Joi/Zod validation, pagination, and centralized error handling.",
+      "estimatedHours": 25,
+      "aiReason": "Validates end-to-end backend CRUD, validation, and database integration skills."
+    },
+    {
+      "order": 8,
+      "type": "TOPIC",
+      "skillSlug": "jwt-authentication",
+      "title": "JWT Authentication & API Security",
+      "description": "Access/refresh token rotation, password hashing, RBAC, CORS, Helmet, and rate limiting.",
+      "estimatedHours": 20,
+      "aiReason": "Protects multi-tenant APIs against OWASP authentication and authorization flaws."
+    },
+    {
+      "order": 9,
+      "type": "TOPIC",
+      "skillSlug": "redis",
+      "title": "Redis Caching, Docker & Deployment",
+      "description": "Cache-aside patterns, TTL strategies, containerizing Node services with Docker, and CI/CD.",
+      "estimatedHours": 25,
+      "aiReason": "Prepares services for production latency targets and reproducible cloud deployments."
+    },
+    {
+      "order": 10,
+      "type": "PROJECT",
+      "title": "Production-Ready Distributed Backend Platform",
+      "description": "Ship a containerized multi-tenant API with rotating JWT auth, Redis caching, rate limits, and Postman test suite.",
+      "estimatedHours": 35,
+      "aiReason": "Flagship portfolio system demonstrating senior-ready backend engineering."
+    }
+  ]
+}

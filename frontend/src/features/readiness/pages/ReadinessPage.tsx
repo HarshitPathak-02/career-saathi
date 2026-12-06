@@ -285,8 +285,12 @@ export default function ReadinessPage() {
             }
         );
 
-        const errorData = (readinessError as any)?.data;
-        const errorStatus = (readinessError as any)?.status;
+        const typedReadinessError =
+            typeof readinessError === "object" && readinessError !== null
+                ? (readinessError as { status?: number; data?: { message?: string } })
+                : undefined;
+        const errorData = typedReadinessError?.data;
+        const errorStatus = typedReadinessError?.status;
         const isConflictStage =
             errorStatus === 409 ||
             (typeof errorData?.message === "string" &&

@@ -1,0 +1,78 @@
+{
+  "roleSlug": "data-analyst",
+  "title": "Data Analyst - Master Track",
+  "description": "Practical analytics track spanning spreadsheets, SQL querying, Python/Pandas data wrangling, statistics, and executive dashboards.",
+  "version": 1,
+  "roadmapItems": [
+    {
+      "order": 1,
+      "type": "TOPIC",
+      "skillSlug": "excel",
+      "title": "Excel Analytics, Formulas & Pivot Tables",
+      "description": "Lookup formulas, conditional aggregation, pivot tables, data cleaning, and business reporting.",
+      "estimatedHours": 20,
+      "aiReason": "Universal spreadsheet baseline expected in day-to-day business analysis."
+    },
+    {
+      "order": 2,
+      "type": "TOPIC",
+      "skillSlug": "sql",
+      "title": "SQL Querying, Joins & Window Aggregations",
+      "description": "SELECT filtering, multi-table JOINs, GROUP BY aggregations, CTEs, and subqueries.",
+      "estimatedHours": 30,
+      "aiReason": "Core language for extracting and transforming metrics from relational warehouses."
+    },
+    {
+      "order": 3,
+      "type": "TOPIC",
+      "skillSlug": "statistics",
+      "title": "Applied Statistics & Hypothesis Testing",
+      "description": "Descriptive metrics, probability distributions, A/B testing, p-values, and regression basics.",
+      "estimatedHours": 25,
+      "aiReason": "Prevents spurious conclusions when interpreting business experiments and KPIs."
+    },
+    {
+      "order": 4,
+      "type": "PROJECT",
+      "title": "E-Commerce Funnel & Cohort SQL Audit",
+      "description": "Analyze customer retention, conversion funnels, and revenue cohorts using SQL and Excel.",
+      "estimatedHours": 20,
+      "aiReason": "Demonstrates business metric translation from raw transactional tables."
+    },
+    {
+      "order": 5,
+      "type": "TOPIC",
+      "skillSlug": "python",
+      "title": "Python Foundations for Data Analysis",
+      "description": "Control flow, functions, collections, file handling, and Jupyter Notebook workflows.",
+      "estimatedHours": 20,
+      "aiReason": "Automates repeatable data workflows beyond spreadsheet row limits."
+    },
+    {
+      "order": 6,
+      "type": "TOPIC",
+      "skillSlug": "pandas",
+      "title": "Data Wrangling with Pandas & NumPy",
+      "description": "DataFrame indexing, missing-value imputation, groupby pipelines, and vectorized calculations.",
+      "estimatedHours": 30,
+      "aiReason": "Industry standard toolkit for cleaning messy real-world datasets."
+    },
+    {
+      "order": 7,
+      "type": "TOPIC",
+      "skillSlug": "data-visualization",
+      "title": "Data Visualization & Executive Storytelling",
+      "description": "Chart selection, visual encoding, KPI dashboards, and insight-driven narratives.",
+      "estimatedHours": 20,
+      "aiReason": "Turns analytical findings into clear stakeholder decisions."
+    },
+    {
+      "order": 8,
+      "type": "PROJECT",
+      "title": "End-to-End Business Intelligence Capstone",
+      "description": "Clean an open dataset in Python/Pandas, run statistical checks, and publish an interactive KPI dashboard.",
+      "estimatedHours": 30,
+      "aiReason": "Portfolio centerpiece demonstrating full-cycle analytical rigor."
+    }
+  ]
+}

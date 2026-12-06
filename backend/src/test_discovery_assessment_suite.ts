@@ -616,7 +616,9 @@ async function runFeature3Suite() {
     ).catch(() => { });
 
     // Click Start or Resume on Section 2
-    await clickButtonWithText(page, 'Start section') || await clickButtonWithText(page, 'Resume section');
+    if (!(await clickButtonWithText(page, 'Start section'))) {
+      await clickButtonWithText(page, 'Resume section');
+    }
 
     // Wait dynamically for questions to load
     await page.waitForFunction(
@@ -658,7 +660,11 @@ async function runFeature3Suite() {
     }
 
     // Click "Go to workspace"
-    await clickButtonWithText(page, 'Go to workspace') || await clickButtonWithText(page, 'Continue to workspace') || await clickButtonWithText(page, 'workspace');
+    if (!(await clickButtonWithText(page, 'Go to workspace'))) {
+      if (!(await clickButtonWithText(page, 'Continue to workspace'))) {
+        await clickButtonWithText(page, 'workspace');
+      }
+    }
     await page.waitForFunction(() => window.location.pathname.includes('/workspace'), { timeout: 12000 }).catch(() => { });
     await delay(1500);
 

@@ -64,96 +64,101 @@ export const useSpeechRecognition = (onTranscript: (chunk: string) => void) => {
 
     if (!SpeechRecognitionClass) return null;
 
-    try {
-      const recognition = new SpeechRecognitionClass();
-      recognition.continuous = true;
-      recognition.interimResults = false;
-      recognition.lang = "en-US";
+    function initRecognition(): SpeechRecognitionLike | null {
+      if (!SpeechRecognitionClass) return null;
+      try {
+        const recognition = new SpeechRecognitionClass();
+        recognition.continuous = true;
+        recognition.interimResults = false;
+        recognition.lang = "en-US";
 
-      recognition.onstart = () => {
-        setIsListening(true);
-        setError(null);
-      };
+        recognition.onstart = () => {
+          setIsListening(true);
+          setError(null);
+        };
 
-      recognition.onresult = (event: SpeechRecognitionEventLike) => {
-        let combined = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const item = event.results[i];
-          if (item && item[0]?.transcript) {
-            combined += item[0].transcript + " ";
-          }
-        }
-        const trimmed = combined.trim();
-        if (trimmed && onTranscriptRef.current) {
-          onTranscriptRef.current(trimmed);
-        }
-      };
-
-      recognition.onerror = (event: SpeechRecognitionErrorEventLike) => {
-        // "no-speech" is a benign event when the user is silent
-        if (event.error === "no-speech") {
-          return;
-        }
-
-        // "aborted" happens when recognition is intentionally stopped/aborted
-        if (event.error === "aborted") {
-          return;
-        }
-
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          shouldListenRef.current = false;
-          setIsListening(false);
-          setError("Microphone permission was denied. Please allow microphone access in your browser settings.");
-          return;
-        }
-
-        if (event.error === "audio-capture") {
-          shouldListenRef.current = false;
-          setIsListening(false);
-          setError("No microphone was detected. Please verify your audio input device.");
-          return;
-        }
-
-        if (event.error === "network") {
-          setError("Speech recognition network hiccup. Reconnecting...");
-          return;
-        }
-
-        setError(`Microphone issue: ${event.error}`);
-      };
-
-      recognition.onend = () => {
-        // If the user hasn't explicitly stopped listening, automatically restart
-        if (shouldListenRef.current) {
-          if (restartTimerRef.current) {
-            clearTimeout(restartTimerRef.current);
-          }
-
-          restartTimerRef.current = setTimeout(() => {
-            if (shouldListenRef.current) {
-              try {
-                const fresh = createAndConfigureRecognition();
-                if (fresh) {
-                  recognitionRef.current = fresh;
-                  fresh.start();
-                }
-              } catch (err) {
-                console.warn("Speech recognition auto-restart failed:", err);
-                setIsListening(false);
-                shouldListenRef.current = false;
-              }
+        recognition.onresult = (event: SpeechRecognitionEventLike) => {
+          let combined = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const item = event.results[i];
+            if (item && item[0]?.transcript) {
+              combined += item[0].transcript + " ";
             }
-          }, 150);
-        } else {
-          setIsListening(false);
-        }
-      };
+          }
+          const trimmed = combined.trim();
+          if (trimmed && onTranscriptRef.current) {
+            onTranscriptRef.current(trimmed);
+          }
+        };
 
-      return recognition;
-    } catch (err) {
-      console.error("Failed to construct SpeechRecognition:", err);
-      return null;
+        recognition.onerror = (event: SpeechRecognitionErrorEventLike) => {
+          // "no-speech" is a benign event when the user is silent
+          if (event.error === "no-speech") {
+            return;
+          }
+
+          // "aborted" happens when recognition is intentionally stopped/aborted
+          if (event.error === "aborted") {
+            return;
+          }
+
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            shouldListenRef.current = false;
+            setIsListening(false);
+            setError("Microphone permission was denied. Please allow microphone access in your browser settings.");
+            return;
+          }
+
+          if (event.error === "audio-capture") {
+            shouldListenRef.current = false;
+            setIsListening(false);
+            setError("No microphone was detected. Please verify your audio input device.");
+            return;
+          }
+
+          if (event.error === "network") {
+            setError("Speech recognition network hiccup. Reconnecting...");
+            return;
+          }
+
+          setError(`Microphone issue: ${event.error}`);
+        };
+
+        recognition.onend = () => {
+          // If the user hasn't explicitly stopped listening, automatically restart
+          if (shouldListenRef.current) {
+            if (restartTimerRef.current) {
+              clearTimeout(restartTimerRef.current);
+            }
+
+            restartTimerRef.current = setTimeout(() => {
+              if (shouldListenRef.current) {
+                try {
+                  const fresh = initRecognition();
+                  if (fresh) {
+                    recognitionRef.current = fresh;
+                    fresh.start();
+                  }
+                } catch (err) {
+                  console.warn("Speech recognition auto-restart failed:", err);
+                  setIsListening(false);
+                  shouldListenRef.current = false;
+                }
+              }
+            }, 150);
+          } else {
+            setIsListening(false);
+          }
+        };
+
+        return recognition;
+      } catch (err) {
+        console.error("Failed to construct SpeechRecognition:", err);
+        return null;
+      }
     }
+
+    return initRecognition();
   }, []);
 
   const startListening = useCallback(() => {
@@ -174,7 +179,9 @@ export const useSpeechRecognition = (onTranscript: (chunk: string) => void) => {
     if (recognitionRef.current) {
       try {
         recognitionRef.current.abort();
-      } catch (_) {}
+      } catch {
+        // Ignore cleanup errors when aborting previous instance
+      }
       recognitionRef.current = null;
     }
 
@@ -211,10 +218,12 @@ export const useSpeechRecognition = (onTranscript: (chunk: string) => void) => {
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
-      } catch (_) {
+      } catch {
         try {
           recognitionRef.current.abort();
-        } catch (_) {}
+        } catch {
+          // Ignore cleanup errors when stopping recognition
+        }
       }
       recognitionRef.current = null;
     }
@@ -238,7 +247,9 @@ export const useSpeechRecognition = (onTranscript: (chunk: string) => void) => {
       if (recognitionRef.current) {
         try {
           recognitionRef.current.abort();
-        } catch (_) {}
+        } catch {
+          // Ignore cleanup errors on unmount
+        }
         recognitionRef.current = null;
       }
     };

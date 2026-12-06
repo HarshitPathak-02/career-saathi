@@ -1,0 +1,57 @@
+{
+  "skillSlug": "sql",
+  "questions": [
+    {
+      "topicSlug": "select-queries",
+      "difficulty": "EASY",
+      "stem": "What is the difference between `WHERE` and `HAVING` in a SQL query?",
+      "options": [
+        { "key": "A", "text": "WHERE filters individual rows before grouping, whereas HAVING filters grouped results after GROUP BY." },
+        { "key": "B", "text": "HAVING can only filter text columns while WHERE filters numeric columns." },
+        { "key": "C", "text": "WHERE runs after ORDER BY while HAVING runs first." },
+        { "key": "D", "text": "There is no difference; they are interchangeable in all queries." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "WHERE filters rows prior to aggregation; HAVING filters groups created by GROUP BY using aggregate conditions."
+    },
+    {
+      "topicSlug": "joins",
+      "difficulty": "EASY",
+      "stem": "What does a `LEFT JOIN` between table `customers` and table `orders` return?",
+      "options": [
+        { "key": "A", "text": "All rows from customers, along with matching rows from orders (or NULL for order columns if no match exists)." },
+        { "key": "B", "text": "Only customers who have placed at least one order." },
+        { "key": "C", "text": "Only orders without a matching customer." },
+        { "key": "D", "text": "The Cartesian product of every customer and every order." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "LEFT JOIN preserves every row from the left table and fills unmatched right-table columns with NULL."
+    },
+    {
+      "topicSlug": "aggregation",
+      "difficulty": "MEDIUM",
+      "stem": "How does `COUNT(*)` differ from `COUNT(column_name)` in SQL?",
+      "options": [
+        { "key": "A", "text": "COUNT(*) counts all rows including NULLs, whereas COUNT(column_name) counts only non-NULL values in that column." },
+        { "key": "B", "text": "COUNT(column_name) counts distinct values automatically." },
+        { "key": "C", "text": "COUNT(*) ignores rows where any column is NULL." },
+        { "key": "D", "text": "COUNT(column_name) sums numeric values instead of counting rows." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Aggregate column counts skip NULLs, while COUNT(*) counts every row in the group."
+    },
+    {
+      "topicSlug": "subqueries",
+      "difficulty": "MEDIUM",
+      "stem": "When comparing a scalar subquery or CTE, why are Common Table Expressions (`WITH cte AS (...)`) often preferred for analytical SQL?",
+      "options": [
+        { "key": "A", "text": "They break complex multi-step transformations into readable, reusable named stages." },
+        { "key": "B", "text": "They automatically create persistent database indexes." },
+        { "key": "C", "text": "They allow bypassing primary key constraints." },
+        { "key": "D", "text": "They execute queries without scanning any tables." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "CTEs make multi-stage analytical logic modular, easier to audit, and reusable within the same query."
+    }
+  ]
+}

@@ -67,3 +67,41 @@ export const getNotifications = asyncHandler(async (req: Request, res: Response)
     data: formatted,
   });
 });
+
+export const markNotificationRead = asyncHandler(async (req: Request, res: Response) => {
+  const authUser = getAuthUser(req);
+  const { id } = req.params;
+
+  const updated = await NotificationModel.findOneAndUpdate(
+    { _id: id, userId: authUser.userId },
+    { $set: { read: true } },
+    { new: true }
+  ).lean();
+
+  if (!updated) {
+    return res.status(404).json({ success: false, message: 'Notification not found.' });
+  }
+
+  return successResponse({
+    res,
+    statusCode: 200,
+    message: 'Notification marked as read.',
+    data: { id: updated._id.toString(), read: updated.read },
+  });
+});
+
+export const markAllNotificationsRead = asyncHandler(async (req: Request, res: Response) => {
+  const authUser = getAuthUser(req);
+
+  const result = await NotificationModel.updateMany(
+    { userId: authUser.userId, read: false },
+    { $set: { read: true } }
+  );
+
+  return successResponse({
+    res,
+    statusCode: 200,
+    message: 'All notifications marked as read.',
+    data: { modifiedCount: result.modifiedCount },
+  });
+});

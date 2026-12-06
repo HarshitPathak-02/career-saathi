@@ -11,11 +11,7 @@ class DailyTaskResponseMapper {
         task: DailyTaskDocument
     ) {
 
-        const existingResources = (task as any).resources;
-        const resources =
-            Array.isArray(existingResources) && existingResources.length > 0
-                ? existingResources
-                : taskResourceService.resolveResourcesForTask(task as any);
+        const resources = taskResourceService.resolveTaskResources(task as any);
 
         return {
 

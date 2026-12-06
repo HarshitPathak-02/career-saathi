@@ -146,9 +146,13 @@ export default function WeeklyReviewPage() {
             getApiErrorMessage(error) ||
             "Your weekly review could not be loaded.";
 
+        const errorStatus =
+            typeof error === "object" && error !== null && "status" in error
+                ? (error as { status?: number }).status
+                : undefined;
         const isNotReady =
             errorMsg.toLowerCase().includes("not available yet") ||
-            (error as any)?.status === 409;
+            errorStatus === 409;
 
         return (
 

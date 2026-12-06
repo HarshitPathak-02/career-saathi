@@ -26,7 +26,7 @@ export const CodingEditorPane = ({
   const [theme, setTheme] = useState<"vs-dark" | "light">("light");
 
   const handleEditorDidMount: OnMount = (editor, monaco) => {
-    (window as any).__monacoEditor = editor;
+    (window as Window & { __monacoEditor?: Parameters<OnMount>[0] }).__monacoEditor = editor;
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
       onRunTests();
     });

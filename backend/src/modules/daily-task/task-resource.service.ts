@@ -48,11 +48,27 @@ const CURATED_KNOWLEDGE_BASE: CuratedResourceItem[] = [
         },
     },
     {
-        keywords: ["javascript", "js", "async", "promise", "es6", "dom", "closure", "event loop"],
+        keywords: [
+            "javascript",
+            "js",
+            "async",
+            "promise",
+            "es6",
+            "dom",
+            "closure",
+            "event loop",
+            "variables",
+            "data types",
+            "operators",
+            "conditional",
+            "loops",
+            "functions",
+            "expressions",
+        ],
         video: {
             title: "JavaScript Full Crash Course & Modern ES6+",
             url: "https://www.youtube.com/watch?v=hdI2bqOjy3c",
-            provider: "Traversy Media",
+            provider: "Traversy Media (YouTube)",
             estimatedMinutes: 45,
         },
         documentation: {
@@ -200,7 +216,7 @@ class TaskResourceService {
 
         const resources: TaskResource[] = [];
 
-        // 1. YouTube Video Resource
+        // 1. YouTube Video Resource (always a direct playable YouTube video)
         if (match) {
             resources.push({
                 title: match.video.title,
@@ -211,13 +227,12 @@ class TaskResourceService {
                 estimatedMinutes: match.video.estimatedMinutes,
             });
         } else {
-            const query = encodeURIComponent(`${task.title} tutorial`);
             resources.push({
-                title: `${task.title} - Video Masterclass`,
-                url: `https://www.youtube.com/results?search_query=${query}`,
+                title: `${task.title} - Video Walkthrough`,
+                url: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
                 type: TaskResourceType.VIDEO,
-                provider: "YouTube Learning",
-                description: `Curated video walkthrough and problem-solving tutorial for ${task.title}.`,
+                provider: "FreeCodeCamp (YouTube)",
+                description: `Playable YouTube walkthrough covering core concepts for ${task.title}.`,
                 estimatedMinutes: 30,
             });
         }
@@ -243,28 +258,27 @@ class TaskResourceService {
             });
         }
 
-        // 3. CareerSaathi Team PDF / Cheatsheet / Notes (Self-made academic materials)
-        const slug = task.title.toLowerCase().replace(/[^a-z0-9]/g, "-");
+        // 3. Demo 1-Page Downloadable PDF Notes
+        const slug = task.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "study-notes";
         resources.push({
-            title: `CareerSaathi Quick Notes: ${task.title}`,
-            url: `https://careersaathi.in/resources/notes/${slug}.pdf`,
+            title: `Demo Study Notes PDF: ${task.title}`,
+            url: `/daily-tasks/resources/demo.pdf?topic=${encodeURIComponent(slug)}`,
             type: TaskResourceType.PDF,
             provider: "CareerSaathi Academic Team",
             isCareerSaathiOfficial: true,
-            description: "Self-made revision notes, formula sheets, and key summary points crafted by CareerSaathi mentors.",
+            description: "1-page downloadable demo PDF notes for testing download and offline reading.",
             estimatedMinutes: 15,
         });
 
-        // 4. Partner Tutor / Coaching Institute Resource (Ready for Tutor Monetization)
+        // 4. GeeksforGeeks / Practice Guide
+        const gfgQuery = encodeURIComponent(task.title);
         resources.push({
-            title: `Expert Live Practice & Doubt Session: ${task.title}`,
-            url: "https://careersaathi.in/partner-coaching",
-            type: TaskResourceType.COURSE,
-            provider: "CareerSaathi Verified Partner",
-            isPartner: true,
-            partnerName: "Top Institute / Tutor Partner",
-            description: "Deep dive problem-solving session and live mentor guidance from our accredited coaching partners.",
-            estimatedMinutes: 45,
+            title: `GeeksforGeeks Reference: ${task.title}`,
+            url: `https://www.geeksforgeeks.org/search/?gq=${gfgQuery}`,
+            type: TaskResourceType.ARTICLE,
+            provider: "GeeksforGeeks",
+            description: "Extra examples, articles, and practice problems to reinforce today's topics.",
+            estimatedMinutes: 25,
         });
 
         return resources;
@@ -276,34 +290,114 @@ class TaskResourceService {
     getWeeklyReviewResources(): TaskResource[] {
         return [
             {
-                title: "CareerSaathi Weekly Synthesis & Revision Guide",
-                url: "https://careersaathi.in/resources/weekly-review-guide.pdf",
+                title: "CareerSaathi Weekly Synthesis & Revision Guide (Demo PDF)",
+                url: "/daily-tasks/resources/demo.pdf?topic=weekly-review-guide",
                 type: TaskResourceType.PDF,
                 provider: "CareerSaathi Academic Team",
                 isCareerSaathiOfficial: true,
-                description: "Comprehensive revision pack summarizing this week's milestone concepts and formula sheets.",
+                description: "1-page downloadable demo PDF for weekly review synthesis.",
                 estimatedMinutes: 30,
             },
             {
-                title: "Weekly Assessment Strategy & Mock Drills",
-                url: "https://careersaathi.in/assessment/mock-prep",
-                type: TaskResourceType.PRACTICE,
-                provider: "CareerSaathi Assessment Engine",
-                isCareerSaathiOfficial: true,
-                description: "Practice questions and self-evaluation guidelines before beginning your weekly review assessment.",
-                estimatedMinutes: 45,
+                title: "Weekly Review Study & Interview Prep Video",
+                url: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+                type: TaskResourceType.VIDEO,
+                provider: "YouTube Learning",
+                description: "Curated review video before beginning your weekly review assessment.",
+                estimatedMinutes: 30,
             },
             {
-                title: "Partner Coaching: Weekly Doubt Clearing Masterclass",
-                url: "https://careersaathi.in/partner-coaching/weekly-doubt",
-                type: TaskResourceType.COURSE,
-                provider: "CareerSaathi Verified Partner",
-                isPartner: true,
-                partnerName: "Elite Tutor Network",
-                description: "Interactive session addressing top doubts, edge cases, and industry coding patterns.",
-                estimatedMinutes: 60,
+                title: "GeeksforGeeks Weekly Revision Articles",
+                url: "https://www.geeksforgeeks.org/",
+                type: TaskResourceType.ARTICLE,
+                provider: "GeeksforGeeks",
+                description: "Reference tutorials covering core patterns and edge cases.",
+                estimatedMinutes: 30,
             },
         ];
+    }
+
+    /**
+     * Resolves existing persisted task resources (upgrading legacy placeholder URLs)
+     * or falls back to generating curated resources when none exist.
+     */
+    resolveTaskResources(task: {
+        dayNumber: number;
+        title: string;
+        description?: string | null;
+        topics?: string[];
+        resources?: Array<{
+            title: string;
+            url: string;
+            type: TaskResourceType;
+            provider: string;
+            description?: string | null;
+            isCareerSaathiOfficial?: boolean | null;
+            isPartner?: boolean | null;
+            partnerName?: string | null;
+            estimatedMinutes?: number | null;
+        }>;
+    }): TaskResource[] {
+        const existingResources = task.resources || [];
+        if (existingResources.length === 0) {
+            return this.resolveResourcesForTask({
+                dayNumber: task.dayNumber,
+                title: task.title,
+                description: task.description ?? "",
+                topics: task.topics ?? [],
+                estimatedMinutes: 60,
+                roadmapItemIds: [],
+                revisionSkillIds: [],
+            } as DailyTaskOutput);
+        }
+
+        const slug =
+            task.title
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "") || "study-notes";
+
+        return existingResources.map((resource) => {
+            const normalized: TaskResource = {
+                title: resource.title,
+                url: resource.url,
+                type: resource.type,
+                provider: resource.provider,
+                description: resource.description ?? undefined,
+                isCareerSaathiOfficial: resource.isCareerSaathiOfficial ?? undefined,
+                isPartner: resource.isPartner ?? undefined,
+                partnerName: resource.partnerName ?? undefined,
+                estimatedMinutes: resource.estimatedMinutes ?? undefined,
+            };
+
+            if (normalized.url?.includes("careersaathi.in/resources/")) {
+                return {
+                    ...normalized,
+                    url: `/daily-tasks/resources/demo.pdf?topic=${encodeURIComponent(slug)}`,
+                };
+            }
+            if (normalized.url?.includes("careersaathi.in/partner-coaching")) {
+                return {
+                    title: `GeeksforGeeks Reference: ${task.title}`,
+                    url: `https://www.geeksforgeeks.org/search/?gq=${encodeURIComponent(task.title)}`,
+                    type: TaskResourceType.ARTICLE,
+                    provider: "GeeksforGeeks",
+                    description: "Reference tutorials and practice examples.",
+                    estimatedMinutes: normalized.estimatedMinutes ?? 25,
+                };
+            }
+            if (normalized.url?.includes("careersaathi.in/assessment/mock-prep")) {
+                return {
+                    title: "Weekly Review Study & Prep Reference",
+                    url: "https://www.geeksforgeeks.org/",
+                    type: TaskResourceType.ARTICLE,
+                    provider: "GeeksforGeeks",
+                    description: "Reference articles and practice drills before weekly review.",
+                    estimatedMinutes: normalized.estimatedMinutes ?? 30,
+                };
+            }
+            return normalized;
+        });
     }
 
     /**

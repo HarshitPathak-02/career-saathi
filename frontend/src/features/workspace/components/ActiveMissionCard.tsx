@@ -2,6 +2,7 @@ import {
     BookOpen,
     CheckCircle2,
     Clock3,
+    ExternalLink,
     Target,
     Trophy,
     ClipboardCheck,
@@ -9,6 +10,7 @@ import {
     CircleCheckBig,
     ListChecks,
 } from "lucide-react";
+import TaskResourcesList from "../../mission/components/TaskResourcesList";
 
 import {
     useNavigate,
@@ -834,6 +836,34 @@ const ActiveMissionCard = ({
                             </div>
 
                         </div>
+
+                        {/* Learning Resources */}
+
+                        {todayTask.resources && todayTask.resources.length > 0 && (
+                            <div className="mt-7">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2.5">
+                                        <ExternalLink
+                                            size={18}
+                                            className="text-blue-600"
+                                        />
+
+                                        <h4 className="font-semibold text-slate-900">
+                                            Study Resources &amp; Materials
+                                        </h4>
+                                    </div>
+
+                                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                                        {todayTask.resources.length} materials
+                                    </span>
+                                </div>
+
+                                <TaskResourcesList
+                                    resources={todayTask.resources}
+                                    compact
+                                />
+                            </div>
+                        )}
 
                         {/* Footer */}
 

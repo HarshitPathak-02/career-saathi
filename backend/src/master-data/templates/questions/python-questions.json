@@ -1,0 +1,57 @@
+{
+  "skillSlug": "python",
+  "questions": [
+    {
+      "topicSlug": "syntax-and-types",
+      "difficulty": "EASY",
+      "stem": "Which Python built-in collection is ordered, mutable, and allows duplicate elements?",
+      "options": [
+        { "key": "A", "text": "list" },
+        { "key": "B", "text": "tuple" },
+        { "key": "C", "text": "set" },
+        { "key": "D", "text": "frozenset" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Lists preserve insertion order, allow duplicates, and support in-place mutation."
+    },
+    {
+      "topicSlug": "functions",
+      "difficulty": "MEDIUM",
+      "stem": "Why is using a mutable default argument like `def append_item(item, items=[])` considered a Python anti-pattern?",
+      "options": [
+        { "key": "A", "text": "Default argument objects are evaluated once at function definition time and shared across subsequent calls." },
+        { "key": "B", "text": "Python raises a SyntaxError whenever a list appears in a function signature." },
+        { "key": "C", "text": "The list becomes immutable inside the function body." },
+        { "key": "D", "text": "It doubles the memory allocated for every integer in the list." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Default values are created once when 'def' executes; use `items=None` and initialize inside the function."
+    },
+    {
+      "topicSlug": "data-structures",
+      "difficulty": "EASY",
+      "stem": "What is the average-case time complexity for checking key membership (`key in my_dict`) in a Python dictionary?",
+      "options": [
+        { "key": "A", "text": "O(1)" },
+        { "key": "B", "text": "O(log n)" },
+        { "key": "C", "text": "O(n)" },
+        { "key": "D", "text": "O(n log n)" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Python dictionaries are implemented as hash tables, yielding O(1) average lookup complexity."
+    },
+    {
+      "topicSlug": "modules",
+      "difficulty": "EASY",
+      "stem": "What is the purpose of `if __name__ == '__main__':` in a Python module?",
+      "options": [
+        { "key": "A", "text": "It runs the block only when the file is executed directly as a script, not when imported by another module." },
+        { "key": "B", "text": "It forces Python to compile the file to C bytecode." },
+        { "key": "C", "text": "It marks every variable inside as global." },
+        { "key": "D", "text": "It prevents syntax errors from stopping execution." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "When imported, __name__ equals the module's name rather than '__main__', preventing unintended script execution."
+    }
+  ]
+}

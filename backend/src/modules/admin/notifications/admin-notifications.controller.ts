@@ -5,7 +5,7 @@ import { AppError } from "../../../core/errors/app-error.js";
 import { HTTP_STATUS } from "../../../core/constants/http-status.constants.js";
 import { AdminBroadcastModel } from "./admin-broadcast.model.js";
 import { UserModel, UserRole } from "../../users/index.js";
-import { ADMIN_MESSAGES } from "../admin.constants.js";
+import { notificationDispatchService } from "../../notifications/notification-dispatch.service.js";
 
 class AdminNotificationsController {
   getBroadcastHistory = asyncHandler(async (_req: Request, res: Response) => {
@@ -70,12 +70,15 @@ class AdminNotificationsController {
       throw new AppError(HTTP_STATUS.BAD_REQUEST, "Title and message are required.");
     }
 
-    const totalUsers = await UserModel.countDocuments({ role: UserRole.USER });
-    const recipientCount = targetCohort === "ALL" ? Math.max(totalUsers, 1) : Math.round(totalUsers * 0.4);
-
     if (!req.user) {
       throw new AppError(HTTP_STATUS.UNAUTHORIZED, "Authentication required.");
     }
+
+    const targetUserIds = await notificationDispatchService.resolveTargetLearnerIds({
+      targetCohort: targetCohort || "ALL",
+      cohortFilter: cohortFilter || null,
+    });
+    const recipientCount = targetUserIds.length;
 
     const broadcast = await AdminBroadcastModel.create({
       title,
@@ -86,6 +89,18 @@ class AdminNotificationsController {
       recipientCount,
       senderId: req.user.userId,
       senderEmail: req.user.email,
+    });
+
+    const dispatchResult = await notificationDispatchService.dispatchToUsers({
+      userIds: targetUserIds,
+      title,
+      body: message,
+      type: "GENERAL",
+      metadata: {
+        broadcastId: broadcast._id.toString(),
+        broadcastType: broadcast.type,
+        targetCohort: broadcast.targetCohort,
+      },
     });
 
     return successResponse({
@@ -102,6 +117,7 @@ class AdminNotificationsController {
           type: broadcast.type,
         },
         recipientCount: broadcast.recipientCount,
+        dispatch: dispatchResult,
         sentAt: broadcast.createdAt,
         senderEmail: broadcast.senderEmail,
       },

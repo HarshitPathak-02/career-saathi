@@ -5,36 +5,35 @@ import ProtectedLayout from "../../layouts/ProtectedLayout";
 import AppLayout from "../../layouts/AppLayout";
 import OnboardingGuard from "../../routes/OnboardingGuard";
 import WorkspaceGuard from "../../routes/WorkspaceGuard";
-
-import LandingPage from "../../features/public/landing/pages/LandingPage";
-
-import LoginPage from "../../features/auth/pages/LoginPage";
-import RegisterPage from "../../features/auth/pages/RegisterPage";
-import AppEntry from "../../features/auth/components/AppEntry";
-
-import CareerDirectionPage from "../../features/career-setup/pages/CareerDirectionPage";
-import CareerDomainPage from "../../features/career-setup/pages/CareerDomainPage";
-import CareerRolePage from "../../features/career-setup/pages/CareerRolePage";
-import CareerJourneyPage from "../../features/career-setup/pages/CareerJourneyPage";
-
-import WorkspacePage from "../../features/workspace/pages/WorkspacePage";
-import CareerDiscoveryPage from "../../features/discovery/pages/CareerDiscoveryPage";
-import InitialAssessmentPage from "../../features/initial-assessment/pages/InitialAssessmentPage";
-import RoadmapPage from "../../features/roadmap/pages/RoadmapPage";
-import AssessmentsPage from "../../features/assessment/pages/AssessmentsPage";
-import AssessmentDetailPage from "../../features/assessment/pages/AssessmentDetailPage";
-import MissionsPage from "../../features/mission/pages/MissionsPage";
-import MissionDetailsPage from "../../features/mission/pages/MissionDetailsPage";
-import WeeklyReviewPage from "../../features/weekly-review/pages/WeeklyReviewPage";
-import WeeklyReportsPage from "../../features/weekly-report/pages/WeeklyReportsPage";
-import WeeklyReportDetailsPage from "../../features/weekly-report/pages/WeeklyReportDetailsPage";
-import ProfilePage from "../../features/profile/pages/ProfilePage";
-import MonthlyReportsPage from "../../features/monthly-reports/pages/MonthlyReportsPage";
-import MonthlyReportDetailsPage from "../../features/monthly-reports/pages/MonthlyReportDetailsPage";
-import ReadinessPage from "../../features/readiness/pages/ReadinessPage";
-import PracticeHubPage from "../../features/practice/pages/PracticeHubPage";
-import CodingWorkspacePage from "../../features/practice/pages/CodingWorkspacePage";
-import InterviewWorkspacePage from "../../features/practice/pages/InterviewWorkspacePage";
+import {
+  AppEntry,
+  AssessmentDetailPage,
+  AssessmentsPage,
+  CareerDirectionPage,
+  CareerDiscoveryPage,
+  CareerDomainPage,
+  CareerJourneyPage,
+  CareerRolePage,
+  CodingWorkspacePage,
+  InitialAssessmentPage,
+  InterviewWorkspacePage,
+  LandingPage,
+  LoginPage,
+  MissionDetailsPage,
+  MissionsPage,
+  MonthlyReportDetailsPage,
+  MonthlyReportsPage,
+  NotFoundPage,
+  PracticeHubPage,
+  ProfilePage,
+  ReadinessPage,
+  RegisterPage,
+  RoadmapPage,
+  WeeklyReportDetailsPage,
+  WeeklyReportsPage,
+  WeeklyReviewPage,
+  WorkspacePage,
+} from "./lazyPages";
 
 export const router = createBrowserRouter([
   {
@@ -169,5 +168,10 @@ export const router = createBrowserRouter([
         ],
       },
     ],
+  },
+
+  {
+    path: "*",
+    element: <NotFoundPage />,
   },
 ]);

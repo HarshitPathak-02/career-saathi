@@ -93,7 +93,7 @@ async function runTestSuite() {
   console.log('Connected to MongoDB Atlas.\n');
 
   let browser: Browser | null = null;
-  let page: Page | null = null;
+  let page: Page;
 
   try {
     // -------------------------------------------------------------
@@ -443,7 +443,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Control Tower Overview') || text.includes('Total Learners');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const dashboardRendered = await page.evaluate(() => {
@@ -566,7 +566,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Learner') || text.includes('Audit Candidate');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
     await takeScreenshot(page, '04_candidate_directory_table.png');
 
@@ -577,7 +577,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Audit Candidate') || text.includes('Google') || text.includes('Distributed Systems');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const dossierRendered = await page.evaluate(() => {
@@ -743,7 +743,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Curriculum') || text.includes('Domains') || text.includes('Role');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const curriculumRendered = await page.evaluate(() => {
@@ -853,7 +853,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Coding Challenges') || text.includes('Challenge') || text.includes('Rubric');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const questionsRendered = await page.evaluate(() => {
@@ -914,7 +914,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('AI Telemetry') || text.includes('Pipeline Feature') || text.includes('ROADMAP_GENERATION');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const telemetryRendered = await page.evaluate(() => {
@@ -981,7 +981,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('System Broadcasts') || text.includes('Announcements');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const broadcastsRendered = await page.evaluate(() => {

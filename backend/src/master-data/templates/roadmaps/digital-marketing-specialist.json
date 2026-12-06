@@ -1,0 +1,78 @@
+{
+  "roleSlug": "digital-marketing-specialist",
+  "title": "Digital Marketing Specialist - Master Track",
+  "description": "Full-funnel growth marketing track covering SEO, persuasive copywriting, content strategy, social distribution, email automation, paid ads, and analytics.",
+  "version": 1,
+  "roadmapItems": [
+    {
+      "order": 1,
+      "type": "TOPIC",
+      "skillSlug": "content-marketing",
+      "title": "Audience Research & Content Strategy",
+      "description": "Buyer personas, funnel mapping, editorial calendars, and content distribution channels.",
+      "estimatedHours": 20,
+      "aiReason": "Aligns every campaign asset with target customer intent and lifecycle stage."
+    },
+    {
+      "order": 2,
+      "type": "TOPIC",
+      "skillSlug": "seo",
+      "title": "Search Engine Optimization (On-Page & Technical)",
+      "description": "Keyword research, search intent, on-page structure, crawlability, and authority building.",
+      "estimatedHours": 25,
+      "aiReason": "Drives compounding organic acquisition without ongoing ad spend."
+    },
+    {
+      "order": 3,
+      "type": "TOPIC",
+      "skillSlug": "copywriting",
+      "title": "Conversion Copywriting & Landing Page Messaging",
+      "description": "Value propositions, headline hooks, persuasion frameworks, CTAs, and A/B copy testing.",
+      "estimatedHours": 20,
+      "aiReason": "Directly lifts click-through and landing-page conversion rates."
+    },
+    {
+      "order": 4,
+      "type": "PROJECT",
+      "title": "SEO Content Brief & Conversion Landing Page",
+      "description": "Produce a keyword-backed content plan and annotated high-converting landing page copy.",
+      "estimatedHours": 20,
+      "aiReason": "Demonstrates organic acquisition and conversion messaging together."
+    },
+    {
+      "order": 5,
+      "type": "TOPIC",
+      "skillSlug": "social-media-marketing",
+      "title": "Social Media & Email Lifecycle Marketing",
+      "description": "Channel-native content calendars, list segmentation, drip automation, and deliverability.",
+      "estimatedHours": 25,
+      "aiReason": "Builds repeatable audience engagement and lead nurturing loops."
+    },
+    {
+      "order": 6,
+      "type": "TOPIC",
+      "skillSlug": "digital-advertising",
+      "title": "Paid Acquisition & Campaign Optimization",
+      "description": "Campaign structure, audience targeting, bidding strategies, ROAS, and creative testing.",
+      "estimatedHours": 25,
+      "aiReason": "Equips marketers to manage paid budgets profitably."
+    },
+    {
+      "order": 7,
+      "type": "TOPIC",
+      "skillSlug": "google-analytics",
+      "title": "Google Analytics, Attribution & Reporting",
+      "description": "Event tracking, conversion funnels, UTM tagging, attribution models, and ROI dashboards.",
+      "estimatedHours": 20,
+      "aiReason": "Enables data-backed budget allocation and campaign reporting."
+    },
+    {
+      "order": 8,
+      "type": "PROJECT",
+      "title": "Full-Funnel Growth Campaign & Attribution Plan",
+      "description": "Design an integrated SEO, email, and paid acquisition launch plan with KPI targets and GA4 tracking spec.",
+      "estimatedHours": 30,
+      "aiReason": "Capstone campaign portfolio artifact demonstrating measurable growth strategy."
+    }
+  ]
+}

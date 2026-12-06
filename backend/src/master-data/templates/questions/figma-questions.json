@@ -1,0 +1,57 @@
+{
+  "skillSlug": "figma",
+  "questions": [
+    {
+      "topicSlug": "frames-and-layout",
+      "difficulty": "EASY",
+      "stem": "Why is Auto Layout in Figma preferred over manual absolute positioning for UI cards and buttons?",
+      "options": [
+        { "key": "A", "text": "Auto Layout automatically adjusts spacing, padding, and container size when text or child elements change." },
+        { "key": "B", "text": "Auto Layout exports directly to compiled C++ binaries." },
+        { "key": "C", "text": "Auto Layout removes the need for color styles." },
+        { "key": "D", "text": "Auto Layout locks layers so they cannot be edited." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Auto Layout mimics CSS Flexbox behavior, keeping responsive spacing and alignment intact as content grows."
+    },
+    {
+      "topicSlug": "components",
+      "difficulty": "MEDIUM",
+      "stem": "What is the primary benefit of Component Variants in a Figma design system?",
+      "options": [
+        { "key": "A", "text": "Grouping related states and sizes (e.g., primary/secondary, default/hover/disabled) under one configurable component." },
+        { "key": "B", "text": "Automatically deleting unused frames from the file." },
+        { "key": "C", "text": "Converting raster photos into SVG paths." },
+        { "key": "D", "text": "Disabling overrides on component instances." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Variants keep component libraries clean by exposing structured properties instead of dozens of separate components."
+    },
+    {
+      "topicSlug": "prototyping",
+      "difficulty": "EASY",
+      "stem": "Which Figma prototyping interaction is best suited for animating smooth position and size transitions of matching layers across two frames?",
+      "options": [
+        { "key": "A", "text": "Smart Animate" },
+        { "key": "B", "text": "Instant" },
+        { "key": "C", "text": "Flatten Selection" },
+        { "key": "D", "text": "Outline Stroke" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Smart Animate interpolates properties of matching layer names between frames for fluid microinteractions."
+    },
+    {
+      "topicSlug": "handoff",
+      "difficulty": "EASY",
+      "stem": "What should designers verify before handing off a Figma screen to frontend engineers?",
+      "options": [
+        { "key": "A", "text": "Consistent design tokens/styles, responsive constraints, named layers, and explicit empty/loading/error states." },
+        { "key": "B", "text": "Flattening every component into single PNG images." },
+        { "key": "C", "text": "Removing all spacing grids and typography scales." },
+        { "key": "D", "text": "Detaching all component instances." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Clear tokens, constraints, and edge-case states minimize ambiguity and back-and-forth during engineering implementation."
+    }
+  ]
+}

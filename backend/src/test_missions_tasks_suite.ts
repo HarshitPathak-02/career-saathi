@@ -121,7 +121,7 @@ async function runTestSuite() {
   const userPassword = 'Password@123';
 
   let browser: Browser | null = null;
-  let page: Page | null = null;
+  let page: Page;
 
   try {
     // -------------------------------------------------------------

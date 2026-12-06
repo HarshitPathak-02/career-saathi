@@ -26,6 +26,7 @@ import { HTTP_STATUS } from "../../core/constants/http-status.constants.js";
 import { getAuthUser } from "../../shared/utils/get-auth-user.js";
 import { missionRepository } from "../mission/mission.repository.js";
 import { careerJourneyRepository } from "../career-journey/career-journey.repository.js";
+import { buildBlankSinglePagePdfBuffer } from "./demo-pdf.util.js";
 
 class DailyTaskController {
 
@@ -79,6 +80,28 @@ class DailyTaskController {
                     )
             );
 
+        }
+    );
+
+    getDemoResourcePdf = asyncHandler(
+        async (
+            req: Request,
+            res: Response
+        ) => {
+            const topicParam = typeof req.query.topic === "string"
+                ? req.query.topic.replace(/[^a-zA-Z0-9-_]/g, "-").slice(0, 60)
+                : "demo-resource";
+            const fileName = `${topicParam || "demo-resource"}.pdf`;
+            const isDownload = req.query.download === "1" || req.query.download === "true";
+            const pdfBuffer = buildBlankSinglePagePdfBuffer();
+
+            res.setHeader("Content-Type", "application/pdf");
+            res.setHeader(
+                "Content-Disposition",
+                `${isDownload ? "attachment" : "inline"}; filename="${fileName}"`
+            );
+            res.setHeader("Content-Length", pdfBuffer.length.toString());
+            res.status(HTTP_STATUS.OK).send(pdfBuffer);
         }
     );
 

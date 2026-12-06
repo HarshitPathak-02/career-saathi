@@ -1,0 +1,78 @@
+{
+  "roleSlug": "ui-ux-designer",
+  "title": "UI/UX Designer - Master Track",
+  "description": "Human-centered product design track covering UX research, information architecture, wireframing, Figma systems, prototyping, and accessibility.",
+  "version": 1,
+  "roadmapItems": [
+    {
+      "order": 1,
+      "type": "TOPIC",
+      "skillSlug": "ux-research",
+      "title": "UX Research Methods & User Synthesis",
+      "description": "User interviews, usability testing, journey mapping, and synthesizing actionable insights.",
+      "estimatedHours": 20,
+      "aiReason": "Grounds design decisions in validated user needs rather than guesswork."
+    },
+    {
+      "order": 2,
+      "type": "TOPIC",
+      "skillSlug": "wireframing",
+      "title": "Information Architecture & Wireframing",
+      "description": "User flows, sitemaps, low-fidelity layout exploration, and screen annotation.",
+      "estimatedHours": 20,
+      "aiReason": "Establishes clear navigation and task hierarchy before visual polish."
+    },
+    {
+      "order": 3,
+      "type": "TOPIC",
+      "skillSlug": "ui-design",
+      "title": "Visual UI Design: Typography, Color & Hierarchy",
+      "description": "Type scales, color contrast, spacing grids, and clear visual hierarchy.",
+      "estimatedHours": 25,
+      "aiReason": "Builds crisp, legible interfaces with strong visual craft."
+    },
+    {
+      "order": 4,
+      "type": "TOPIC",
+      "skillSlug": "figma",
+      "title": "Figma Auto-Layout, Components & Handoff",
+      "description": "Frames, responsive constraints, reusable component variants, and developer handoff specs.",
+      "estimatedHours": 25,
+      "aiReason": "Primary collaborative design tool used across product engineering teams."
+    },
+    {
+      "order": 5,
+      "type": "PROJECT",
+      "title": "Mobile Onboarding Redesign Case Study",
+      "description": "Conduct heuristic evaluation, wireframe improved flows, and deliver high-fidelity Figma screens.",
+      "estimatedHours": 25,
+      "aiReason": "First end-to-end UX case study demonstrating problem-to-solution thinking."
+    },
+    {
+      "order": 6,
+      "type": "TOPIC",
+      "skillSlug": "interaction-design",
+      "title": "Interaction Design, Prototyping & Accessibility",
+      "description": "Interactive Figma prototypes, empty/error/loading states, microinteractions, and WCAG contrast.",
+      "estimatedHours": 20,
+      "aiReason": "Ensures designs handle real-world edge cases and inclusive usability."
+    },
+    {
+      "order": 7,
+      "type": "TOPIC",
+      "skillSlug": "design-systems",
+      "title": "Design Systems, Tokens & Governance",
+      "description": "Design tokens, multi-state UI kits, documentation, and component governance.",
+      "estimatedHours": 20,
+      "aiReason": "Scales consistent product design across large teams and platforms."
+    },
+    {
+      "order": 8,
+      "type": "PROJECT",
+      "title": "SaaS Product Design System & Prototype Portfolio",
+      "description": "Create a tokenized Figma design system and clickable user-tested prototype for a multi-screen SaaS app.",
+      "estimatedHours": 30,
+      "aiReason": "Flagship portfolio asset ready for design critiques and hiring loops."
+    }
+  ]
+}

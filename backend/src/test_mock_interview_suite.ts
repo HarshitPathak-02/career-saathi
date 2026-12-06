@@ -112,9 +112,9 @@ async function runMockInterviewTestSuite() {
   if (!nodejsRole) {
     nodejsRole = await CareerRoleModel.findOne();
   }
-  let domain = await CareerDomainModel.findById(nodejsRole?.domainId);
-  let nodejsSkill = await SkillCatalogModel.findOne({ slug: 'nodejs' });
-  let jsSkill = await SkillCatalogModel.findOne({ slug: 'javascript' });
+  const domain = await CareerDomainModel.findById(nodejsRole?.domainId);
+  const nodejsSkill = await SkillCatalogModel.findOne({ slug: 'nodejs' });
+  const jsSkill = await SkillCatalogModel.findOne({ slug: 'javascript' });
 
   console.log(`Target Role: ${nodejsRole?.name} (${nodejsRole?.slug})`);
   console.log(`Target Skills: Node.js (${nodejsSkill?._id}), JavaScript (${jsSkill?._id})`);

@@ -92,7 +92,7 @@ async function runPracticeTestSuite() {
   console.log('Connected to MongoDB Atlas.');
 
   // Ensure challenges are seeded
-  let challengeCount = await CodingChallengeModel.countDocuments();
+  const challengeCount = await CodingChallengeModel.countDocuments();
   if (challengeCount === 0) {
     console.log('Seeding coding challenges for test...');
     await seedCodingChallenges();
@@ -103,9 +103,9 @@ async function runPracticeTestSuite() {
   if (!nodejsRole) {
     nodejsRole = await CareerRoleModel.findOne();
   }
-  let domain = await CareerDomainModel.findById(nodejsRole?.domainId);
-  let nodejsSkill = await SkillCatalogModel.findOne({ slug: 'nodejs' });
-  let jsSkill = await SkillCatalogModel.findOne({ slug: 'javascript' });
+  const domain = await CareerDomainModel.findById(nodejsRole?.domainId);
+  const nodejsSkill = await SkillCatalogModel.findOne({ slug: 'nodejs' });
+  const jsSkill = await SkillCatalogModel.findOne({ slug: 'javascript' });
 
   console.log(`Target Role: ${nodejsRole?.name} (${nodejsRole?.slug})`);
   console.log(`Target Skills: Node.js (${nodejsSkill?._id}), JavaScript (${jsSkill?._id})`);
@@ -350,7 +350,19 @@ async function runPracticeTestSuite() {
     // ==============================================================
     console.log('\n--- SUITE 4: In-Browser Test Runner Execution ---');
 
-    // Step 4.1: Run tests on working solution
+    // Step 4.1: Enter working solution and run tests
+    await page.evaluate(() => {
+      const editor = (window as any).__monacoEditor;
+      if (editor) {
+        editor.setValue(`function asyncHandler(fn) {
+  return function(req, res, next) {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}`);
+      }
+    });
+    await delay(300);
+
     const runTestsBtn = await page.$('button ::-p-text(Run Tests)');
     if (runTestsBtn) {
       await runTestsBtn.click();

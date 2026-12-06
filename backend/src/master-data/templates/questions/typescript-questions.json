@@ -1,0 +1,57 @@
+{
+  "skillSlug": "typescript",
+  "questions": [
+    {
+      "topicSlug": "type-system",
+      "difficulty": "EASY",
+      "stem": "How does TypeScript's 'unknown' type differ from 'any'?",
+      "options": [
+        { "key": "A", "text": "'unknown' requires type narrowing or checking before performing operations on the value, whereas 'any' disables type checking." },
+        { "key": "B", "text": "'unknown' can only hold null or undefined." },
+        { "key": "C", "text": "'any' is checked at runtime while 'unknown' is removed at runtime." },
+        { "key": "D", "text": "They are identical aliases with no compiler difference." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "'unknown' is the type-safe counterpart to 'any'; you must narrow it before accessing properties or calling it."
+    },
+    {
+      "topicSlug": "generics",
+      "difficulty": "MEDIUM",
+      "stem": "What does `<T extends { id: string }>` enforce on a generic function in TypeScript?",
+      "options": [
+        { "key": "A", "text": "The type argument T must have at least an 'id' property of type string." },
+        { "key": "B", "text": "The type argument T must be a class that inherits from Object.id." },
+        { "key": "C", "text": "T is converted into a string at compile time." },
+        { "key": "D", "text": "T can only have a single property named id and no others." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Generic constraints using 'extends' require the supplied type to satisfy at least the specified structural shape."
+    },
+    {
+      "topicSlug": "narrowing",
+      "difficulty": "MEDIUM",
+      "stem": "Which construct is most effective for exhaustive narrowing over a union of object shapes in TypeScript?",
+      "options": [
+        { "key": "A", "text": "A discriminated union using a common literal property (e.g., status: 'loading' | 'success' | 'error')." },
+        { "key": "B", "text": "Casting every branch with 'as any'." },
+        { "key": "C", "text": "Using Object.keys().length inside a try/catch block." },
+        { "key": "D", "text": "Using the delete operator on union fields." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Checking a shared literal discriminant lets TypeScript narrow each branch accurately and verify exhaustiveness with 'never'."
+    },
+    {
+      "topicSlug": "utility-types",
+      "difficulty": "EASY",
+      "stem": "What does the built-in utility type `Pick<User, 'id' | 'email'>` produce?",
+      "options": [
+        { "key": "A", "text": "A new type containing only the 'id' and 'email' properties from User." },
+        { "key": "B", "text": "A type with all properties from User except 'id' and 'email'." },
+        { "key": "C", "text": "A union of the string literals 'id' | 'email'." },
+        { "key": "D", "text": "A type making every property of User optional." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Pick<T, K> constructs a type by picking the specified set of property keys K from T."
+    }
+  ]
+}

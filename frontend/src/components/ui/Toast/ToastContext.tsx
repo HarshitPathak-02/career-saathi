@@ -1,29 +1,6 @@
-import React, { createContext, useContext, useState, useCallback, type ReactNode } from "react";
+import React, { useState, useCallback, type ReactNode } from "react";
 import { CheckCircle2, XCircle, AlertTriangle, Info, X } from "lucide-react";
-
-export type ToastType = "success" | "error" | "warning" | "info";
-
-export interface ToastItem {
-  id: string;
-  type: ToastType;
-  title?: string;
-  message: string;
-  duration?: number;
-}
-
-interface ToastContextValue {
-  toasts: ToastItem[];
-  showToast: (toast: Omit<ToastItem, "id">) => string;
-  dismissToast: (id: string) => void;
-  toast: {
-    success: (message: string, title?: string) => string;
-    error: (message: string, title?: string) => string;
-    warning: (message: string, title?: string) => string;
-    info: (message: string, title?: string) => string;
-  };
-}
-
-const ToastContext = createContext<ToastContextValue | undefined>(undefined);
+import { ToastContext, type ToastItem } from "./toast-context";
 
 export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -122,12 +99,4 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       </div>
     </ToastContext.Provider>
   );
-};
-
-export const useToast = (): ToastContextValue => {
-  const context = useContext(ToastContext);
-  if (!context) {
-    throw new Error("useToast must be used within a ToastProvider");
-  }
-  return context;
 };

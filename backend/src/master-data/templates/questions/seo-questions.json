@@ -1,0 +1,57 @@
+{
+  "skillSlug": "seo",
+  "questions": [
+    {
+      "topicSlug": "keywords",
+      "difficulty": "EASY",
+      "stem": "Why is matching 'search intent' critical when targeting a keyword with a landing page or article?",
+      "options": [
+        { "key": "A", "text": "Search engines rank pages that satisfy what the user actually wants (informational, navigational, or transactional), not just keyword repetition." },
+        { "key": "B", "text": "Search intent controls the SSL certificate expiration date." },
+        { "key": "C", "text": "It hides the page from search engine crawlers." },
+        { "key": "D", "text": "It eliminates the need for meta titles and headings." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Aligning content format and depth with user intent improves rankings, engagement, and conversions."
+    },
+    {
+      "topicSlug": "on-page-seo",
+      "difficulty": "EASY",
+      "stem": "Which HTML element carries the strongest on-page topical signal in search results snippets and ranking?",
+      "options": [
+        { "key": "A", "text": "The <title> tag (and clear primary <h1> heading)" },
+        { "key": "B", "text": "The <footer> copyright notice" },
+        { "key": "C", "text": "Inline CSS style attributes" },
+        { "key": "D", "text": "HTML comments" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "A concise, unique <title> tag and descriptive <h1> clarify page topic for both crawlers and searchers."
+    },
+    {
+      "topicSlug": "technical-seo",
+      "difficulty": "MEDIUM",
+      "stem": "What is the purpose of a `rel='canonical'` link tag?",
+      "options": [
+        { "key": "A", "text": "To tell search engines which URL is the authoritative version when similar or duplicate URLs exist." },
+        { "key": "B", "text": "To redirect users to an external partner website." },
+        { "key": "C", "text": "To compress images automatically on mobile devices." },
+        { "key": "D", "text": "To block all search engines from indexing the entire domain." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Canonical tags consolidate ranking signals onto the preferred URL and prevent duplicate-content dilution."
+    },
+    {
+      "topicSlug": "link-building",
+      "difficulty": "MEDIUM",
+      "stem": "Which factor makes an inbound backlink most valuable for organic authority?",
+      "options": [
+        { "key": "A", "text": "Editorial placement from a relevant, trustworthy domain within contextual content." },
+        { "key": "B", "text": "Buying thousands of automated footer links from unrelated spam directories." },
+        { "key": "C", "text": "Hiding white-text links inside invisible div containers." },
+        { "key": "D", "text": "Adding links only inside password-protected pages." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Relevant, editorially earned links from authoritative sites pass durable trust without risking search penalties."
+    }
+  ]
+}

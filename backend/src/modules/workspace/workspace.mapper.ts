@@ -13,6 +13,7 @@ import {
 import {
     DailyTaskStatus,
 } from "../daily-task/daily-task.enums.js";
+import { taskResourceService } from "../daily-task/task-resource.service.js";
 
 import {
     MissionDocument,
@@ -369,6 +370,11 @@ export class WorkspaceMapper {
                         type:
                             todayTask
                                 .type,
+
+                        resources:
+                            taskResourceService.resolveTaskResources(
+                                todayTask
+                            ),
 
                         completedAt:
                             todayTask

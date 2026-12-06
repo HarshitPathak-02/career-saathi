@@ -1,3 +1,5 @@
+import type { TaskResource } from "../../mission/types/daily-task.types";
+
 export const WorkspaceState = {
     INITIAL_ASSESSMENT: "initial_assessment",
 
@@ -135,6 +137,8 @@ export interface WorkspaceDailyTask {
     status: DailyTaskStatus;
 
     type: DailyTaskType;
+
+    resources?: TaskResource[];
 
     completedAt: string | null;
 }

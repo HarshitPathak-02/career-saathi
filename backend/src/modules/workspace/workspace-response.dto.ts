@@ -2,6 +2,7 @@ import {
     DailyTaskStatus,
     DailyTaskType,
 } from "../daily-task/daily-task.enums.js";
+import type { TaskResource } from "../daily-task/daily-task.types.js";
 
 import {
     MissionStatus,
@@ -78,6 +79,8 @@ export interface WorkspaceDailyTaskDto {
     status: DailyTaskStatus;
 
     type: DailyTaskType;
+
+    resources: TaskResource[];
 
     completedAt: Date | null;
 

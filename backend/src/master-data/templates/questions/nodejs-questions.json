@@ -1,0 +1,57 @@
+{
+  "skillSlug": "nodejs",
+  "questions": [
+    {
+      "topicSlug": "event-loop",
+      "difficulty": "MEDIUM",
+      "stem": "Which Node.js API schedules a callback to run immediately after the current operation completes, before the Event Loop continues to the next phase?",
+      "options": [
+        { "key": "A", "text": "process.nextTick()" },
+        { "key": "B", "text": "setImmediate()" },
+        { "key": "C", "text": "setTimeout(fn, 0)" },
+        { "key": "D", "text": "setInterval(fn, 0)" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "process.nextTick() callbacks are processed in the nextTick queue before the event loop advances to the next phase."
+    },
+    {
+      "topicSlug": "async-patterns",
+      "difficulty": "EASY",
+      "stem": "What happens if an async Express route handler rejects a Promise without a catch block or Express 5 async error handling?",
+      "options": [
+        { "key": "A", "text": "Express 4 leaves the request hanging or triggers an unhandled rejection unless passed to next(err)." },
+        { "key": "B", "text": "Node.js automatically converts the rejection into an HTTP 400 response." },
+        { "key": "C", "text": "The server silently retries the route handler three times." },
+        { "key": "D", "text": "The database connection pool closes automatically." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "In Express 4, rejected promises must be caught and forwarded to next(err); Express 5 adds native rejected-promise forwarding."
+    },
+    {
+      "topicSlug": "streams-and-buffers",
+      "difficulty": "MEDIUM",
+      "stem": "Why are Node.js Streams preferred over fs.readFile() when serving or transforming very large files?",
+      "options": [
+        { "key": "A", "text": "Streams process data in small chunks, keeping memory usage bounded instead of loading the entire file into RAM." },
+        { "key": "B", "text": "Streams bypass the operating system filesystem completely." },
+        { "key": "C", "text": "Streams automatically encrypt all chunks with AES-256." },
+        { "key": "D", "text": "Streams run on a separate GPU thread." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Streaming reads and writes fixed-size chunks incrementally, preventing out-of-memory crashes on large payloads."
+    },
+    {
+      "topicSlug": "error-handling",
+      "difficulty": "MEDIUM",
+      "stem": "In Node.js, what is the primary purpose of pipeline() from 'node:stream/promises' compared to chaining .pipe()?",
+      "options": [
+        { "key": "A", "text": "It properly forwards errors and cleans up all underlying streams when any stream fails or closes." },
+        { "key": "B", "text": "It executes all streams synchronously on the main thread." },
+        { "key": "C", "text": "It disables backpressure handling for faster writes." },
+        { "key": "D", "text": "It buffers the entire stream into memory before emitting data." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "stream.pipeline() propagates errors across all streams in the chain and destroys streams cleanly to avoid memory/FD leaks."
+    }
+  ]
+}

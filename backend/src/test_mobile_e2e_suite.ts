@@ -1018,7 +1018,7 @@ async function runMobileE2ETestSuite() {
 
   let server: http.Server | null = null;
   let browser: Browser | null = null;
-  let page: Page | null = null;
+  let page: Page;
   let currentDailyTaskId = '';
 
   try {

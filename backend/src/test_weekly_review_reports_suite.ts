@@ -123,7 +123,7 @@ async function runTestSuite() {
   const userPassword = 'Password@123';
 
   let browser: Browser | null = null;
-  let page: Page | null = null;
+  let page: Page;
 
   try {
     // -------------------------------------------------------------
@@ -379,7 +379,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('No weekly reports yet');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const weeklyEmptyText = await page.evaluate(() => {
@@ -398,7 +398,7 @@ async function runTestSuite() {
     await page.goto(`${FRONTEND_URL}/monthly-reports`, { waitUntil: 'networkidle2' });
     try {
       await page.waitForFunction(() => document.body.textContent?.includes('No monthly reports yet'), { timeout: 8000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(500);
 
     const monthlyEmptyText = await page.evaluate(() => {
@@ -484,7 +484,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Review Topics') || text.includes('Covered this week') || text.includes('Weekly Review');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     // Verify Step 1: Topics Step renders
@@ -657,7 +657,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Weekly Reports') && (text.includes('Weekly Report 1') || text.includes('Weekly Progress Review') || text.includes('Week 1'));
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const hubHeaderPresent = await page.evaluate(() => {
@@ -708,7 +708,7 @@ async function runTestSuite() {
         const text = document.body.textContent || '';
         return text.includes('Summary') || text.includes('Achievements') || text.includes('Mentor Feedback');
       }, { timeout: 10000 });
-    } catch (_) {}
+    } catch { /* ignore wait timeout */ }
     await delay(1000);
 
     const reportDetailsContent = await page.evaluate(() => {

@@ -5,11 +5,10 @@ import BrandIntro from "./shared/brand-intro/BrandIntro";
 function App() {
   return (
     <>
-      {/* <BrandIntro/> */}
       <BrandIntro />
-      <RouterProvider router={router} />;
+      <RouterProvider router={router} />
     </>
-  )
+  );
 }
 
 export default App;

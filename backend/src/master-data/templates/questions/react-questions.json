@@ -1,0 +1,57 @@
+{
+  "skillSlug": "react",
+  "questions": [
+    {
+      "topicSlug": "components",
+      "difficulty": "EASY",
+      "stem": "Why must React component names start with an uppercase letter in JSX?",
+      "options": [
+        { "key": "A", "text": "JSX treats lowercase tags as built-in HTML/SVG DOM elements and uppercase identifiers as custom components." },
+        { "key": "B", "text": "Browser JavaScript engines reject lowercase function names." },
+        { "key": "C", "text": "Uppercase names enable automatic Redux persistence." },
+        { "key": "D", "text": "CSS modules only compile classes inside uppercase functions." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "React JSX transforms lowercase tags like <div> into string tag names and capitalized tags like <Card /> into component references."
+    },
+    {
+      "topicSlug": "state-and-props",
+      "difficulty": "MEDIUM",
+      "stem": "Why should you use the functional updater `setCount(prev => prev + 1)` when updating state based on its previous value?",
+      "options": [
+        { "key": "A", "text": "React may batch multiple state updates; the updater function guarantees access to the latest queued state." },
+        { "key": "B", "text": "It bypasses React's reconciliation phase completely." },
+        { "key": "C", "text": "It persists the state automatically in localStorage." },
+        { "key": "D", "text": "It mutates the state object in place for better speed." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Passing an updater function ensures React applies each update against the most recent pending state rather than a stale closure."
+    },
+    {
+      "topicSlug": "hooks",
+      "difficulty": "MEDIUM",
+      "stem": "What is the role of the cleanup function returned from a `useEffect` callback?",
+      "options": [
+        { "key": "A", "text": "It runs before the effect re-executes on dependency changes and when the component unmounts to clear subscriptions or timers." },
+        { "key": "B", "text": "It runs once before the initial render to pre-fetch props." },
+        { "key": "C", "text": "It cancels all CSS transitions in child components." },
+        { "key": "D", "text": "It resets all useState hooks back to their initial values." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Returning a cleanup function prevents memory leaks and stale listeners across re-renders and unmounts."
+    },
+    {
+      "topicSlug": "rendering-and-keys",
+      "difficulty": "MEDIUM",
+      "stem": "Why is using the array index as a React `key` discouraged for lists that can be reordered, inserted into, or filtered?",
+      "options": [
+        { "key": "A", "text": "Reordering shifts indices, causing React to reuse component state and DOM nodes with the wrong items." },
+        { "key": "B", "text": "Numeric keys are invalid in HTML5." },
+        { "key": "C", "text": "Array indices cause infinite re-renders on every state change." },
+        { "key": "D", "text": "React strips numeric keys during production builds." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Stable unique IDs let React accurately track item identity across insertions, deletions, and sorting."
+    }
+  ]
+}
