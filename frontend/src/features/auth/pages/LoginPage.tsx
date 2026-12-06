@@ -1,7 +1,6 @@
 import {
   BarChart3,
   CheckCircle2,
-  GraduationCap,
   Route,
   Target,
 } from "lucide-react";
@@ -9,6 +8,8 @@ import {
 import {
   Link,
 } from "react-router-dom";
+
+import logo from "../../../assets/logo.png";
 
 import LoginForm
   from "../components/LoginForm";
@@ -103,36 +104,20 @@ const LoginPage = () => {
                         inline-flex
                         w-fit
                         items-center
-                        gap-3
+                        rounded-2xl
+                        bg-white
+                        px-4
+                        py-2
+                        shadow-sm
+                        transition
+                        hover:opacity-95
                     "
         >
-
-          <div
-            className="
-                            flex
-                            h-10
-                            w-10
-                            items-center
-                            justify-center
-                            rounded-xl
-                            bg-blue-600
-                        "
-          >
-            <GraduationCap
-              size={23}
-            />
-          </div>
-
-          <span
-            className="
-                            text-xl
-                            font-bold
-                            tracking-tight
-                        "
-          >
-            CareerSaathi
-          </span>
-
+          <img
+            src={logo}
+            alt="CareerSaathi Logo"
+            className="h-14 w-auto object-contain"
+          />
         </Link>
 
 
@@ -326,38 +311,15 @@ const LoginPage = () => {
           <Link
             to="/"
             className="
-                            flex
+                            inline-flex
                             items-center
-                            gap-2
                         "
           >
-
-            <div
-              className="
-                                flex
-                                h-9
-                                w-9
-                                items-center
-                                justify-center
-                                rounded-lg
-                                bg-blue-600
-                                text-white
-                            "
-            >
-              <GraduationCap
-                size={20}
-              />
-            </div>
-
-            <span
-              className="
-                                font-bold
-                                text-slate-900
-                            "
-            >
-              CareerSaathi
-            </span>
-
+            <img
+              src={logo}
+              alt="CareerSaathi Logo"
+              className="h-11 w-auto object-contain"
+            />
           </Link>
 
         </div>

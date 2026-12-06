@@ -138,11 +138,11 @@ const CTASection = () => {
                             "
             >
 
-              Tell CareerSaathi your goal.
-              Get a personalized roadmap,
-              follow focused weekly missions,
-              measure your progress, and let
-              every week shape what comes next.
+              Tell CareerSaathi your goal — whether in Tech,
+              Data, Design, Marketing, or Government Exams like
+              UPSC, SSC CGL, and CDS. Get a personalized roadmap,
+              drill with coding &amp; MCQ labs, and prove your skills
+              in AI mock interviews.
 
             </p>
 
@@ -196,7 +196,7 @@ const CTASection = () => {
                   className="text-blue-300"
                 />
 
-                Weekly missions
+                AI Mock Interviews
 
               </div>
 
@@ -216,7 +216,7 @@ const CTASection = () => {
                   className="text-blue-300"
                 />
 
-                Adaptive progress
+                Coding &amp; MCQ Labs
 
               </div>
 

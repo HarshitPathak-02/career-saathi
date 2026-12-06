@@ -14,10 +14,14 @@ import {
   getChallengeQuerySchema,
   getInterviewSessionQuerySchema,
   getPracticeHubQuerySchema,
+  getQuizSessionQuerySchema,
   optInJourneySchema,
+  quizIdParamSchema,
   sessionIdParamSchema,
   startInterviewSchema,
+  startQuizSchema,
   submitInterviewAnswerSchema,
+  submitQuizSchema,
 } from "./practice.validation.js";
 import { practiceController } from "./practice.controller.js";
 
@@ -96,6 +100,32 @@ practiceRouter.post(
     body: optInJourneySchema,
   }),
   practiceController.optInInterview
+);
+
+practiceRouter.post(
+  "/quizzes/start",
+  validateRequest({
+    body: startQuizSchema,
+  }),
+  practiceController.startQuiz
+);
+
+practiceRouter.get(
+  "/quizzes/:quizId",
+  validateRequest({
+    params: quizIdParamSchema,
+    query: getQuizSessionQuerySchema,
+  }),
+  practiceController.getQuiz
+);
+
+practiceRouter.post(
+  "/quizzes/:quizId/submit",
+  validateRequest({
+    params: quizIdParamSchema,
+    body: submitQuizSchema,
+  }),
+  practiceController.submitQuiz
 );
 
 export default practiceRouter;

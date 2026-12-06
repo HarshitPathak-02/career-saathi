@@ -1102,10 +1102,23 @@ class AIValidator {
         ).slice(0, 10)
       : [];
 
+    const rawSuggested = response.suggestedReplies;
+    const suggestedReplies = Array.isArray(rawSuggested)
+      ? Array.from(
+          new Set(
+            rawSuggested
+              .filter((item): item is string => typeof item === 'string')
+              .map((item) => item.trim())
+              .filter((item) => item.length > 0 && item.length <= 80)
+          )
+        ).slice(0, 4)
+      : [];
+
     return {
       message,
       isReadyForRecommendations: response.isReadyForRecommendations === true,
       coveredTopics,
+      suggestedReplies,
     };
   }
 

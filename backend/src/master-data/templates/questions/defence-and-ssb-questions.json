@@ -1,0 +1,44 @@
+{
+  "skillSlug": "defence-and-ssb",
+  "questions": [
+    {
+      "topicSlug": "indian-armed-forces-structure",
+      "difficulty": "EASY",
+      "stem": "Who serves as the Supreme Commander of the Indian Armed Forces under the Constitution of India?",
+      "options": [
+        { "key": "A", "text": "The President of India" },
+        { "key": "B", "text": "The Prime Minister of India" },
+        { "key": "C", "text": "The Chief of Defence Staff" },
+        { "key": "D", "text": "The Union Defence Minister" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Under Article 53(2) of the Constitution, the supreme command of the Defence Forces of the Union is vested in the President."
+    },
+    {
+      "topicSlug": "oir-and-ppdt-screening",
+      "difficulty": "MEDIUM",
+      "stem": "What are the two tests conducted on Day 1 (Stage-I Screening) of the Services Selection Board (SSB)?",
+      "options": [
+        { "key": "A", "text": "Officer Intelligence Rating (OIR) Test and Picture Perception & Discussion Test (PPDT)" },
+        { "key": "B", "text": "Thematic Apperception Test (TAT) and Group Obstacle Race (GOR)" },
+        { "key": "C", "text": "Word Association Test (WAT) and Individual Obstacles" },
+        { "key": "D", "text": "Command Task and Medical Board Review" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "SSB Stage-I Screening consists of OIR (verbal/non-verbal reasoning) followed by PPDT (story writing, narration, and group discussion)."
+    },
+    {
+      "topicSlug": "personal-interview-and-olqs",
+      "difficulty": "MEDIUM",
+      "stem": "Which of the following best reflects 'Officer-Like Qualities (OLQs)' evaluated across SSB Psychology, GTO, and Personal Interview?",
+      "options": [
+        { "key": "A", "text": "Effective intelligence, social adaptability, initiative, courage, and sense of responsibility" },
+        { "key": "B", "text": "Memorizing scripted answers without practical reasoning" },
+        { "key": "C", "text": "Speaking louder than every group member during discussions" },
+        { "key": "D", "text": "Avoiding leadership roles during group tasks" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "SSB assessors look for 15 balanced OLQs spanning planning, social effectiveness, dynamism, and determination—not scripted responses."
+    }
+  ]
+}

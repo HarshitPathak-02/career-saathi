@@ -416,6 +416,90 @@ const SKILL_TOPICS: Record<string, string[]> = {
     "Contribution History",
     "Portfolio",
   ],
+
+  "indian-polity": [
+    "Constitutional Framework",
+    "Fundamental Rights and DPSP",
+    "Parliament and Executive",
+    "Judiciary and Federalism",
+  ],
+
+  "modern-history": [
+    "Advent of Europeans and 1857",
+    "Social and Religious Reforms",
+    "Indian National Movement",
+    "Constitutional Acts",
+  ],
+
+  geography: [
+    "Geomorphology and Climatology",
+    "Indian Physiography and Drainage",
+    "Monsoon and Soils",
+    "Resources and Agriculture",
+  ],
+
+  "indian-economy": [
+    "National Income and Growth",
+    "Monetary Policy and Banking",
+    "Union Budget and Fiscal Policy",
+    "External Sector and Inflation",
+  ],
+
+  "general-science": [
+    "Mechanics and Optics",
+    "Everyday Chemistry",
+    "Human Biology and Diseases",
+    "Space and Defence Tech",
+  ],
+
+  "environment-ecology": [
+    "Ecosystems and Biodiversity",
+    "Protected Areas in India",
+    "Climate Change Conventions",
+    "Environmental Legislation",
+  ],
+
+  "current-affairs": [
+    "National Governance and Schemes",
+    "International Relations",
+    "Economy and Indices",
+    "Science and Defence Updates",
+  ],
+
+  "csat-aptitude": [
+    "Reading Comprehension",
+    "Number System and Percentages",
+    "Data Interpretation",
+    "Logical Deductions",
+  ],
+
+  "ethics-and-essay": [
+    "Ethics and Human Interface",
+    "Public Service Values",
+    "Case Study Frameworks",
+    "Structured Essay Writing",
+  ],
+
+  "computer-awareness": [
+    "Hardware and Memory",
+    "Operating Systems Basics",
+    "Networking and Internet",
+    "Cyber Security and Shortcuts",
+  ],
+
+  "elementary-mathematics": [
+    "Arithmetic and Number System",
+    "Algebra and Quadratics",
+    "Trigonometry",
+    "Geometry and Mensuration",
+  ],
+
+  "defence-and-ssb": [
+    "Indian Armed Forces Structure",
+    "OIR and PPDT Screening",
+    "Psychological Tests and GTO",
+    "Personal Interview and OLQs",
+  ],
 };
 
 const toSlug = (value: string): string =>

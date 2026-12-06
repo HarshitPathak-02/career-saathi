@@ -4,6 +4,9 @@ export enum CareerRoleSlug {
   DATA_ANALYST = "data-analyst",
   UI_UX_DESIGNER = "ui-ux-designer",
   DIGITAL_MARKETING_SPECIALIST = "digital-marketing-specialist",
+  UPSC_CSE = "upsc-cse",
+  SSC_CGL = "ssc-cgl",
+  CDS_EXAM = "cds-exam",
 }
 
 export enum CareerRoleName {
@@ -12,4 +15,7 @@ export enum CareerRoleName {
   DATA_ANALYST = "Data Analyst",
   UI_UX_DESIGNER = "UI/UX Designer",
   DIGITAL_MARKETING_SPECIALIST = "Digital Marketing Specialist",
+  UPSC_CSE = "UPSC CSE Aspirant",
+  SSC_CGL = "SSC CGL Aspirant",
+  CDS_EXAM = "CDS Aspirant",
 }

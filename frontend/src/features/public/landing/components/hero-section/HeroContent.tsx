@@ -81,12 +81,12 @@ const HeroContent = () => {
                 "
             >
 
-                CareerSaathi understands where you are,
-                where you want to go, and builds a
-                personalized path to get you there —
-                with focused missions, assessments,
-                reflections, and guidance that adapts
-                as you improve.
+                CareerSaathi helps you discover your direction,
+                builds a personalized roadmap, guides your daily
+                study with curated resources and practice labs,
+                and certifies you through AI mock interviews —
+                across Tech, Design, Business, and Government
+                Exams (UPSC, SSC CGL, CDS).
 
             </p>
 
@@ -176,7 +176,7 @@ const HeroContent = () => {
                         className="text-blue-600"
                     />
 
-                    Personalized roadmap
+                    Personalized roadmaps &amp; missions
 
                 </div>
 
@@ -187,7 +187,7 @@ const HeroContent = () => {
                         className="text-blue-600"
                     />
 
-                    Weekly execution system
+                    Coding, MCQ &amp; voice practice
 
                 </div>
 
@@ -198,7 +198,7 @@ const HeroContent = () => {
                         className="text-blue-600"
                     />
 
-                    Adaptive career guidance
+                    AI mock interviews &amp; readiness
 
                 </div>
 

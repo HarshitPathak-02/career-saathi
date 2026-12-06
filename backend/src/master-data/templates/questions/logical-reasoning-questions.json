@@ -1,0 +1,44 @@
+{
+  "skillSlug": "logical-reasoning",
+  "questions": [
+    {
+      "topicSlug": "series",
+      "difficulty": "EASY",
+      "stem": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+      "options": [
+        { "key": "A", "text": "127" },
+        { "key": "B", "text": "125" },
+        { "key": "C", "text": "126" },
+        { "key": "D", "text": "131" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Each term follows (previous * 2) + 1: 63 * 2 + 1 = 127."
+    },
+    {
+      "topicSlug": "syllogisms",
+      "difficulty": "MEDIUM",
+      "stem": "Statements: All officers are graduates. Some graduates are athletes. Which conclusion definitely follows?",
+      "options": [
+        { "key": "A", "text": "Neither 'All officers are athletes' nor 'Some officers are athletes' necessarily follows." },
+        { "key": "B", "text": "All officers are athletes." },
+        { "key": "C", "text": "Some officers are definitely athletes." },
+        { "key": "D", "text": "No officer is a graduate." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "The set of athletes overlaps with graduates, which may or may not intersect with the subset of officers."
+    },
+    {
+      "topicSlug": "puzzles",
+      "difficulty": "MEDIUM",
+      "stem": "Pointing to a photograph, Rohan said, 'He is the only son of my grandfather's only son.' Who is in the photograph?",
+      "options": [
+        { "key": "A", "text": "Rohan himself" },
+        { "key": "B", "text": "Rohan's uncle" },
+        { "key": "C", "text": "Rohan's cousin" },
+        { "key": "D", "text": "Rohan's grandfather" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Rohan's grandfather's only son is Rohan's father; his only son is Rohan himself."
+    }
+  ]
+}

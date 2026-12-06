@@ -5,6 +5,7 @@ import WhyCareerSaathiSection from "../components/why-career-saathi/index";
 import CTASection from "../components/cta/index";
 import Footer from "../components/footer/index";
 import WeeklyInsightsSection from "../components/weekly-insights/WeeklyInsightsSection";
+import ReadinessShowcaseSection from "../components/readiness-showcase/ReadinessShowcaseSection";
 
 const LandingPage = () => {
   return (
@@ -16,6 +17,7 @@ const LandingPage = () => {
         <HowItWorksSection />
         <WhyCareerSaathiSection />
         <WeeklyInsightsSection />
+        <ReadinessShowcaseSection />
         <CTASection />
       </main>
 

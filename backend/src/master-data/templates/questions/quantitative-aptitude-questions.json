@@ -1,0 +1,57 @@
+{
+  "skillSlug": "quantitative-aptitude",
+  "questions": [
+    {
+      "topicSlug": "percentages",
+      "difficulty": "EASY",
+      "stem": "If the price of an item is increased by 25% and then decreased by 20%, what is the net percentage change in its price?",
+      "options": [
+        { "key": "A", "text": "0% (No net change)" },
+        { "key": "B", "text": "5% increase" },
+        { "key": "C", "text": "5% decrease" },
+        { "key": "D", "text": "4% decrease" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Let original price = 100. After +25% it becomes 125; after -20% of 125 (-25) it returns to 100, so 0% net change."
+    },
+    {
+      "topicSlug": "ratios",
+      "difficulty": "EASY",
+      "stem": "If A : B = 2 : 3 and B : C = 4 : 5, what is the combined ratio A : B : C?",
+      "options": [
+        { "key": "A", "text": "8 : 12 : 15" },
+        { "key": "B", "text": "2 : 3 : 5" },
+        { "key": "C", "text": "6 : 12 : 15" },
+        { "key": "D", "text": "8 : 10 : 15" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Equalize B to LCM(3, 4) = 12: A:B = 8:12 and B:C = 12:15, giving A:B:C = 8:12:15."
+    },
+    {
+      "topicSlug": "time-and-work",
+      "difficulty": "MEDIUM",
+      "stem": "A can complete a task in 12 days and B can complete the same task in 24 days. Working together, how many days will they take?",
+      "options": [
+        { "key": "A", "text": "8 days" },
+        { "key": "B", "text": "10 days" },
+        { "key": "C", "text": "18 days" },
+        { "key": "D", "text": "6 days" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Combined rate = 1/12 + 1/24 = 3/24 = 1/8 of the task per day, so together they finish in 8 days."
+    },
+    {
+      "topicSlug": "probability",
+      "difficulty": "MEDIUM",
+      "stem": "Two fair six-sided dice are rolled simultaneously. What is the probability that the sum of the numbers is 7?",
+      "options": [
+        { "key": "A", "text": "1/6" },
+        { "key": "B", "text": "1/12" },
+        { "key": "C", "text": "1/9" },
+        { "key": "D", "text": "5/36" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "There are 6 favorable outcomes ((1,6),(2,5),(3,4),(4,3),(5,2),(6,1)) out of 36 total outcomes: 6/36 = 1/6."
+    }
+  ]
+}

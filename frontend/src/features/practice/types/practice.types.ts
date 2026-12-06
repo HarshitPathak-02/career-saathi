@@ -53,6 +53,7 @@ export interface PracticeSkill {
   name: string;
   slug: string;
   category: string;
+  questionCount?: number;
 }
 
 export interface RecommendedTopic {
@@ -87,11 +88,31 @@ export interface RecentInterviewSummary {
   completedAt: string | null;
 }
 
+export interface RecentQuizSummary {
+  id: string;
+  skillCatalogId: string;
+  skillName: string;
+  difficulty: string;
+  totalQuestions: number;
+  correctCount: number;
+  scorePercentage: number | null;
+  status: "IN_PROGRESS" | "COMPLETED";
+  optedInToJourney: boolean;
+  startedAt: string;
+  completedAt: string | null;
+}
+
 export interface PracticeHubResponse {
+  domainSlug?: string;
+  domainName?: string;
+  roleSlug?: string;
+  roleName?: string;
+  isExamOrNonCodingTrack?: boolean;
   skills: PracticeSkill[];
   recommendedTopics: RecommendedTopic[];
   challenges: ChallengeSummary[];
   recentAttempts: RecentAttemptSummary[];
+  recentQuizzes?: RecentQuizSummary[];
   recentInterviews?: RecentInterviewSummary[];
 }
 
@@ -213,4 +234,52 @@ export interface OptInInterviewRequest {
 export interface OptInInterviewResponse {
   sessionId: string;
   optedInToJourney: boolean;
+}
+
+export interface PracticeQuizOption {
+  key: string;
+  text: string;
+}
+
+export interface PracticeQuizQuestion {
+  id: string;
+  stem: string;
+  type: "SINGLE_CHOICE" | "MULTI_SELECT";
+  difficulty: "EASY" | "MEDIUM" | "HARD";
+  options: PracticeQuizOption[];
+  correctOptionKeys?: string[];
+  explanation?: string;
+  selectedOptionKeys?: string[];
+  isCorrect?: boolean;
+}
+
+export interface PracticeQuizDto {
+  id: string;
+  skillCatalogId: string;
+  skillName: string;
+  difficulty: string;
+  totalQuestions: number;
+  correctCount?: number;
+  scorePercentage?: number | null;
+  status: "IN_PROGRESS" | "COMPLETED";
+  optedInToJourney?: boolean;
+  startedAt: string;
+  completedAt?: string | null;
+  questions: PracticeQuizQuestion[];
+}
+
+export interface StartQuizRequest {
+  careerJourneyId: string;
+  skillCatalogId: string;
+  difficulty?: "ALL" | "EASY" | "MEDIUM" | "HARD";
+  questionCount?: number;
+}
+
+export interface SubmitQuizRequest {
+  careerJourneyId: string;
+  answers: Array<{
+    questionId: string;
+    selectedOptionKeys: string[];
+  }>;
+  optInToJourney?: boolean;
 }

@@ -1,0 +1,78 @@
+{
+  "roleSlug": "cds-exam",
+  "title": "UPSC CDS (Written + SSB Interview) - Master Track",
+  "description": "Integrated CDS preparation covering English, General Knowledge, Elementary Mathematics, Defence Current Affairs, and SSB Interview Officer-Like Qualities (OLQs).",
+  "version": 1,
+  "roadmapItems": [
+    {
+      "order": 1,
+      "type": "TOPIC",
+      "skillSlug": "verbal-ability",
+      "title": "CDS English: Grammar, Usage & Comprehension",
+      "description": "Parts of speech, ordering of words/sentences, cloze test, idioms, and reading comprehension.",
+      "estimatedHours": 30,
+      "aiReason": "120-question English paper is the highest-scoring anchor in CDS."
+    },
+    {
+      "order": 2,
+      "type": "TOPIC",
+      "skillSlug": "elementary-mathematics",
+      "title": "Elementary Mathematics: Arithmetic, Algebra & Trig",
+      "description": "Number system, percentages, quadratic equations, trigonometric identities, heights & distances.",
+      "estimatedHours": 40,
+      "aiReason": "Essential for IMA, INA, and AFA cutoffs with high scoring ceiling."
+    },
+    {
+      "order": 3,
+      "type": "TOPIC",
+      "skillSlug": "indian-polity",
+      "title": "CDS General Knowledge: Polity & Modern History",
+      "description": "Constitution, Union & State Executive, Parliament, and Indian Independence Movement.",
+      "estimatedHours": 35,
+      "aiReason": "Major share of the UPSC CDS General Knowledge paper."
+    },
+    {
+      "order": 4,
+      "type": "TOPIC",
+      "skillSlug": "geography",
+      "title": "CDS General Knowledge: Geography & General Science",
+      "description": "NCERT Class 9-10 Physics, Chemistry, Biology, physical geography, and Indian rivers/passes.",
+      "estimatedHours": 35,
+      "aiReason": "UPSC CDS GK tests direct NCERT conceptual precision in Science and Geography."
+    },
+    {
+      "order": 5,
+      "type": "PROJECT",
+      "title": "CDS Written Paper PYQ Simulation",
+      "description": "Solve a full 3-paper CDS PYQ set (English, GK, Elementary Math) with sectional cutoff check.",
+      "estimatedHours": 18,
+      "aiReason": "Ensures sectional cutoff safety across all papers."
+    },
+    {
+      "order": 6,
+      "type": "TOPIC",
+      "skillSlug": "current-affairs",
+      "title": "Defence & National Current Affairs",
+      "description": "Military exercises, defence acquisitions, national policies, and geopolitical developments.",
+      "estimatedHours": 25,
+      "aiReason": "Serves both CDS GK Paper and SSB Interview current-awareness rounds."
+    },
+    {
+      "order": 7,
+      "type": "TOPIC",
+      "skillSlug": "defence-and-ssb",
+      "title": "SSB Stage-1 & Stage-2: OIR, Psych, GTO & Interview",
+      "description": "OIR, PPDT story writing & narration, TAT/WAT/SRT, lecturette, and Personal Interview PIQ prep.",
+      "estimatedHours": 30,
+      "aiReason": "Prepares candidates holistically for the 5-day SSB selection process."
+    },
+    {
+      "order": 8,
+      "type": "PROJECT",
+      "title": "Mock SSB PIQ & Personal Interview Readiness",
+      "description": "Complete a full PIQ self-audit, 3-minute lecturette practice, and 3 simulated SSB interviews.",
+      "estimatedHours": 20,
+      "aiReason": "Builds authentic officer-like clarity, composure, and self-awareness."
+    }
+  ]
+}

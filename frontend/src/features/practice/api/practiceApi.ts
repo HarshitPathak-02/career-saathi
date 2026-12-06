@@ -10,8 +10,11 @@ import type {
   OptInInterviewRequest,
   OptInInterviewResponse,
   PracticeHubResponse,
+  PracticeQuizDto,
   StartInterviewRequest,
+  StartQuizRequest,
   SubmitInterviewAnswerRequest,
+  SubmitQuizRequest,
 } from "../types/practice.types";
 
 export const practiceApi = baseApi.injectEndpoints({
@@ -113,6 +116,41 @@ export const practiceApi = baseApi.injectEndpoints({
         "Practice",
       ],
     }),
+
+    startQuiz: builder.mutation<ApiResponse<PracticeQuizDto>, StartQuizRequest>({
+      query: (body) => ({
+        url: "/practice/quizzes/start",
+        method: "POST",
+        data: body,
+      }),
+      invalidatesTags: ["Practice"],
+    }),
+
+    getQuiz: builder.query<
+      ApiResponse<PracticeQuizDto>,
+      { quizId: string; careerJourneyId: string }
+    >({
+      query: ({ quizId, careerJourneyId }) => ({
+        url: `/practice/quizzes/${quizId}`,
+        params: { careerJourneyId },
+      }),
+      providesTags: (_res, _err, { quizId }) => [{ type: "Practice", id: quizId }],
+    }),
+
+    submitQuiz: builder.mutation<
+      ApiResponse<PracticeQuizDto>,
+      { quizId: string; body: SubmitQuizRequest }
+    >({
+      query: ({ quizId, body }) => ({
+        url: `/practice/quizzes/${quizId}/submit`,
+        method: "POST",
+        data: body,
+      }),
+      invalidatesTags: (_res, _err, { quizId }) => [
+        { type: "Practice", id: quizId },
+        "Practice",
+      ],
+    }),
   }),
 });
 
@@ -125,4 +163,7 @@ export const {
   useGetInterviewQuery,
   useSubmitInterviewAnswerMutation,
   useOptInInterviewMutation,
+  useStartQuizMutation,
+  useGetQuizQuery,
+  useSubmitQuizMutation,
 } = practiceApi;

@@ -467,6 +467,94 @@ export const SKILL_CATALOG_SEED = [
     difficulty: SkillDifficulty.BEGINNER,
   },
 
+  // ==========================
+  // Government & Civil Services
+  // ==========================
+
+  {
+    name: "Indian Polity & Constitution",
+    slug: "indian-polity",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "Modern Indian History",
+    slug: "modern-history",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "Indian & World Geography",
+    slug: "geography",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "Indian Economy",
+    slug: "indian-economy",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "General Science",
+    slug: "general-science",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.BEGINNER,
+  },
+
+  {
+    name: "Environment & Ecology",
+    slug: "environment-ecology",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "Current Affairs & PIB",
+    slug: "current-affairs",
+    category: SkillCategory.CURRENT_AFFAIRS,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "CSAT & Comprehension",
+    slug: "csat-aptitude",
+    category: SkillCategory.APTITUDE,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "Ethics & Essay Writing",
+    slug: "ethics-and-essay",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.ADVANCED,
+  },
+
+  {
+    name: "Computer Awareness",
+    slug: "computer-awareness",
+    category: SkillCategory.GENERAL_STUDIES,
+    difficulty: SkillDifficulty.BEGINNER,
+  },
+
+  {
+    name: "Elementary Mathematics (CDS)",
+    slug: "elementary-mathematics",
+    category: SkillCategory.APTITUDE,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
+  {
+    name: "Defence Knowledge & SSB Interview",
+    slug: "defence-and-ssb",
+    category: SkillCategory.DEFENCE_AND_SSB,
+    difficulty: SkillDifficulty.INTERMEDIATE,
+  },
+
 ];
 
 export const SKILL_ALIASES: Record<string, string[]> = {
@@ -670,6 +758,19 @@ export const SKILL_ALIASES: Record<string, string[]> = {
     "github profile optimization",
     "developer portfolio",
   ],
+
+  "indian-polity": ["polity", "constitution of india", "laxmikanth", "governance"],
+  "modern-history": ["history", "modern history", "indian national movement", "spectrum"],
+  geography: ["indian geography", "world geography", "ncert geography"],
+  "indian-economy": ["economy", "economics", "budget", "fiscal policy", "monetary policy"],
+  "general-science": ["science", "physics", "chemistry", "biology", "ncert science"],
+  "environment-ecology": ["environment", "ecology", "biodiversity", "climate change"],
+  "current-affairs": ["current affairs", "pib", "news analysis", "general awareness"],
+  "csat-aptitude": ["csat", "upsc csat", "comprehension", "numeracy"],
+  "ethics-and-essay": ["ethics", "gs4", "essay writing", "upsc mains"],
+  "computer-awareness": ["computer fundamentals", "ssc computer", "networking basics"],
+  "elementary-mathematics": ["cds math", "trigonometry", "mensuration", "geometry"],
+  "defence-and-ssb": ["ssb", "ssb interview", "olq", "defence current affairs"],
 };
 
 export const seedSkillCatalog = async (): Promise<void> => {

@@ -1,0 +1,57 @@
+{
+  "skillSlug": "indian-economy",
+  "questions": [
+    {
+      "topicSlug": "national-income-and-growth",
+      "difficulty": "EASY",
+      "stem": "What is the relationship between Gross Domestic Product (GDP) and Gross National Product (GNP)?",
+      "options": [
+        { "key": "A", "text": "GNP = GDP + Net Factor Income from Abroad (NFIA)" },
+        { "key": "B", "text": "GNP = GDP - Indirect Taxes" },
+        { "key": "C", "text": "GNP = GDP + Depreciation" },
+        { "key": "D", "text": "GNP = GDP - Exports" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "GNP adjusts domestic production (GDP) by adding Net Factor Income from Abroad earned by residents minus income paid to non-residents."
+    },
+    {
+      "topicSlug": "monetary-policy-and-banking",
+      "difficulty": "MEDIUM",
+      "stem": "What happens in the banking system when the Reserve Bank of India (RBI) increases the Repo Rate?",
+      "options": [
+        { "key": "A", "text": "Borrowing from RBI becomes costlier for commercial banks, helping curb inflation and tighten liquidity." },
+        { "key": "B", "text": "Commercial banks receive free liquidity to lower home loan rates immediately." },
+        { "key": "C", "text": "The statutory gold reserve of India automatically doubles." },
+        { "key": "D", "text": "Personal income tax slabs are revised upward." }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "A higher Repo Rate raises the cost at which banks borrow short-term funds from RBI, tightening money supply to contain inflation."
+    },
+    {
+      "topicSlug": "union-budget-and-fiscal-policy",
+      "difficulty": "MEDIUM",
+      "stem": "How is 'Primary Deficit' calculated in the Union Budget of India?",
+      "options": [
+        { "key": "A", "text": "Fiscal Deficit minus Interest Payments" },
+        { "key": "B", "text": "Revenue Expenditure minus Revenue Receipts" },
+        { "key": "C", "text": "Total Expenditure minus Total Receipts" },
+        { "key": "D", "text": "Capital Expenditure minus Capital Receipts" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Primary Deficit = Fiscal Deficit - Interest Payments, showing the government's borrowing need excluding past debt interest."
+    },
+    {
+      "topicSlug": "external-sector-and-inflation",
+      "difficulty": "MEDIUM",
+      "stem": "Which index is officially used by the RBI's Monetary Policy Committee (MPC) as the nominal anchor for inflation targeting in India?",
+      "options": [
+        { "key": "A", "text": "Consumer Price Index (CPI - Combined)" },
+        { "key": "B", "text": "Wholesale Price Index (WPI)" },
+        { "key": "C", "text": "Index of Industrial Production (IIP)" },
+        { "key": "D", "text": "Purchasing Managers' Index (PMI)" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Under the flexible inflation targeting framework, RBI targets 4% (+/- 2%) CPI (Combined) inflation."
+    }
+  ]
+}

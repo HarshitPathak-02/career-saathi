@@ -167,6 +167,63 @@ class PracticeController {
       data,
     });
   });
+
+  startQuiz = asyncHandler(async (req: Request, res: Response) => {
+    const user = getAuthUser(req);
+    const { careerJourneyId, skillCatalogId, difficulty, questionCount } = req.body;
+
+    const data = await practiceService.startPracticeQuiz(user.userId, {
+      careerJourneyId,
+      skillCatalogId,
+      difficulty,
+      questionCount,
+    });
+
+    return successResponse({
+      res,
+      statusCode: HTTP_STATUS.CREATED,
+      message: "Practice quiz started successfully.",
+      data,
+    });
+  });
+
+  getQuiz = asyncHandler(async (req: Request, res: Response) => {
+    const user = getAuthUser(req);
+    const quizId = req.params.quizId as string;
+    const careerJourneyId = req.query.careerJourneyId as string;
+
+    const data = await practiceService.getPracticeQuiz(
+      user.userId,
+      careerJourneyId,
+      quizId
+    );
+
+    return successResponse({
+      res,
+      statusCode: HTTP_STATUS.OK,
+      message: "Practice quiz fetched successfully.",
+      data,
+    });
+  });
+
+  submitQuiz = asyncHandler(async (req: Request, res: Response) => {
+    const user = getAuthUser(req);
+    const quizId = req.params.quizId as string;
+    const { careerJourneyId, answers, optInToJourney } = req.body;
+
+    const data = await practiceService.submitPracticeQuiz(user.userId, quizId, {
+      careerJourneyId,
+      answers,
+      optInToJourney,
+    });
+
+    return successResponse({
+      res,
+      statusCode: HTTP_STATUS.OK,
+      message: "Practice quiz graded successfully.",
+      data,
+    });
+  });
 }
 
 export const practiceController = new PracticeController();

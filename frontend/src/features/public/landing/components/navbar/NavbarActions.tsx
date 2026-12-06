@@ -1,12 +1,17 @@
+import { useState } from "react";
 import {
   ArrowRight,
+  Smartphone,
 } from "lucide-react";
 
 import {
   Link,
 } from "react-router-dom";
 
+import MobileAppDownloadModal from "../../../../../components/ui/MobileAppDownloadModal";
+
 const NavbarActions = () => {
+  const [appModalOpen, setAppModalOpen] = useState(false);
 
   return (
 
@@ -61,6 +66,19 @@ const NavbarActions = () => {
           Weekly Insights
         </a>
 
+        <a
+          href="#readiness"
+          className="
+                        text-sm
+                        font-medium
+                        text-slate-600
+                        transition
+                        hover:text-slate-950
+                    "
+        >
+          Mock Interviews
+        </a>
+
       </div>
 
       {/* Separator */}
@@ -73,9 +91,35 @@ const NavbarActions = () => {
                 "
       />
 
-      {/* Authentication */}
+      {/* Authentication & Mobile App */}
 
       <div className="flex items-center gap-3">
+
+        <button
+          type="button"
+          onClick={() => setAppModalOpen(true)}
+          className="
+                        inline-flex
+                        items-center
+                        gap-1.5
+                        rounded-xl
+                        border
+                        border-slate-200
+                        bg-slate-50
+                        px-3.5
+                        py-2
+                        text-xs
+                        font-semibold
+                        text-slate-700
+                        transition
+                        hover:border-blue-300
+                        hover:bg-blue-50
+                        hover:text-blue-700
+                    "
+        >
+          <Smartphone size={15} className="text-blue-600" />
+          <span>Mobile App</span>
+        </button>
 
         <Link
           to="/login"
@@ -122,6 +166,11 @@ const NavbarActions = () => {
         </Link>
 
       </div>
+
+      <MobileAppDownloadModal
+        open={appModalOpen}
+        onClose={() => setAppModalOpen(false)}
+      />
 
     </div>
 

@@ -1,11 +1,13 @@
 import {
   ArrowUpRight,
-  GraduationCap,
 } from "lucide-react";
 
 import {
   Link,
 } from "react-router-dom";
+
+import logo from "../../../../../assets/logo.png";
+import { MOBILE_APP_RELEASE_URL } from "../../../../../shared/constants/appLinks";
 
 const Footer = () => {
 
@@ -60,41 +62,20 @@ const Footer = () => {
               className="
                                 inline-flex
                                 items-center
-                                gap-3
+                                rounded-2xl
+                                bg-white
+                                px-4
+                                py-2
+                                shadow-sm
+                                transition
+                                hover:opacity-95
                             "
             >
-
-              <div
-                className="
-                                    flex
-                                    h-10
-                                    w-10
-                                    items-center
-                                    justify-center
-                                    rounded-xl
-                                    bg-blue-600
-                                "
-              >
-
-                <GraduationCap
-                  size={23}
-                />
-
-              </div>
-
-              <span
-                className="
-                                    text-xl
-                                    font-bold
-                                    tracking-tight
-                                    text-white
-                                "
-              >
-
-                CareerSaathi
-
-              </span>
-
+              <img
+                src={logo}
+                alt="CareerSaathi Logo"
+                className="h-14 w-auto object-contain"
+              />
             </Link>
 
 
@@ -108,11 +89,10 @@ const Footer = () => {
                             "
             >
 
-              A personalized career companion that
-              turns your career goal into a structured
-              journey — with adaptive roadmaps, weekly
-              missions, assessments, reflections, and
-              progress-driven guidance.
+              A personalized career &amp; exam companion that turns
+              your goal into a structured journey — with adaptive
+              AI discovery, roadmaps, weekly missions, practice labs,
+              AI mock interviews, and readiness certification.
 
             </p>
 
@@ -193,7 +173,7 @@ const Footer = () => {
               </a>
 
               <a
-                href="#features"
+                href="#product"
                 className="
                                     text-sm
                                     text-slate-400
@@ -217,6 +197,20 @@ const Footer = () => {
               >
 
                 Weekly Insights
+
+              </a>
+
+              <a
+                href="#readiness"
+                className="
+                                    text-sm
+                                    text-slate-400
+                                    transition
+                                    hover:text-white
+                                "
+              >
+
+                Mock Interviews
 
               </a>
 
@@ -281,6 +275,22 @@ const Footer = () => {
                 Create Account
 
               </Link>
+
+              <a
+                href={MOBILE_APP_RELEASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                                    text-sm
+                                    text-blue-400
+                                    transition
+                                    hover:text-blue-300
+                                "
+              >
+
+                Download Mobile App
+
+              </a>
 
             </div>
 

@@ -4,6 +4,7 @@ export enum CareerDomainSlug {
   DATA = "data-and-ai",
   DESIGN = "design",
   MARKETING = "digital-marketing",
+  GOVERNMENT_EXAMS = "government-exams",
 }
 
 export enum CareerDomainName {
@@ -12,4 +13,5 @@ export enum CareerDomainName {
   DATA = "Data and AI",
   DESIGN = "Design",
   MARKETING = "Digital Marketing",
+  GOVERNMENT_EXAMS = "Government & Civil Services",
 }

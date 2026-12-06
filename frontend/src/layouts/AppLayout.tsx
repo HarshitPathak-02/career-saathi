@@ -13,9 +13,11 @@ import {
   BarChart3,
   Target,
   Award,
+  Smartphone,
 } from "lucide-react";
 
 import WorkspaceSidebar from "../features/workspace/components/WorkspaceSidebar";
+import MobileAppDownloadModal from "../components/ui/MobileAppDownloadModal";
 import { useAppSelector } from "../app/hooks";
 import { useGetWorkspaceQuery } from "../features/workspace/api/workspaceApi";
 import logo from "../assets/logo.png";
@@ -61,6 +63,7 @@ const getPageMeta = (pathname: string): PageMeta => {
 
 const AppLayout = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [mobileAppModalOpen, setMobileAppModalOpen] = useState(false);
   const location = useLocation();
 
   const { user } = useAppSelector((state) => state.auth);
@@ -150,6 +153,17 @@ const AppLayout = () => {
               </span>
             )}
 
+            {/* Continuous CareerSaathi Mobile App Button */}
+            <button
+              type="button"
+              onClick={() => setMobileAppModalOpen(true)}
+              title="Download CareerSaathi Mobile App"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 shadow-2xs"
+            >
+              <Smartphone size={14} className="text-blue-600" />
+              <span className="hidden sm:inline">CareerSaathi App</span>
+            </button>
+
             {/* User Profile Pill */}
             {user && (
               <Link
@@ -172,6 +186,11 @@ const AppLayout = () => {
           <Outlet />
         </main>
       </div>
+
+      <MobileAppDownloadModal
+        open={mobileAppModalOpen}
+        onClose={() => setMobileAppModalOpen(false)}
+      />
     </div>
   );
 };

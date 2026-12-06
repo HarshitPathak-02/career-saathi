@@ -1,0 +1,57 @@
+{
+  "skillSlug": "modern-history",
+  "questions": [
+    {
+      "topicSlug": "advent-of-europeans-and-1857",
+      "difficulty": "EASY",
+      "stem": "Which Governor-General introduced the 'Doctrine of Lapse', which became a major political cause of the Revolt of 1857?",
+      "options": [
+        { "key": "A", "text": "Lord Dalhousie" },
+        { "key": "B", "text": "Lord Wellesley" },
+        { "key": "C", "text": "Lord Cornwallis" },
+        { "key": "D", "text": "Lord Canning" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Lord Dalhousie (1848-1856) applied the Doctrine of Lapse to annex princely states such as Satara, Jhansi, and Nagpur."
+    },
+    {
+      "topicSlug": "social-and-religious-reforms",
+      "difficulty": "EASY",
+      "stem": "Who founded the 'Brahmo Samaj' in Calcutta in 1828?",
+      "options": [
+        { "key": "A", "text": "Raja Ram Mohan Roy" },
+        { "key": "B", "text": "Swami Dayananda Saraswati" },
+        { "key": "C", "text": "Jyotirao Phule" },
+        { "key": "D", "text": "Ishwar Chandra Vidyasagar" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Raja Ram Mohan Roy founded the Brahmo Sabha (later Brahmo Samaj) in 1828 to champion monotheism and social reform."
+    },
+    {
+      "topicSlug": "indian-national-movement",
+      "difficulty": "MEDIUM",
+      "stem": "At which session of the Indian National Congress in 1929 was the resolution for 'Purna Swaraj' (Complete Independence) adopted?",
+      "options": [
+        { "key": "A", "text": "Lahore Session" },
+        { "key": "B", "text": "Karachi Session" },
+        { "key": "C", "text": "Lucknow Session" },
+        { "key": "D", "text": "Surat Session" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Presided over by Jawaharlal Nehru, the December 1929 Lahore Session declared Purna Swaraj as the Congress goal."
+    },
+    {
+      "topicSlug": "constitutional-acts",
+      "difficulty": "MEDIUM",
+      "stem": "Which Act introduced 'Dyarchy' in the provinces of British India for the first time?",
+      "options": [
+        { "key": "A", "text": "Government of India Act, 1919" },
+        { "key": "B", "text": "Indian Councils Act, 1909" },
+        { "key": "C", "text": "Government of India Act, 1935" },
+        { "key": "D", "text": "Indian Independence Act, 1947" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "The Montagu-Chelmsford Reforms (Government of India Act, 1919) introduced provincial dyarchy by dividing subjects into Reserved and Transferred."
+    }
+  ]
+}

@@ -20,6 +20,11 @@ import {
   MockInterviewType,
 } from "../mock-interview/mock-interview.enums.js";
 import { CareerRoleModel } from "../../master-data/career-role/career-role.schema.js";
+import { CareerDomainModel } from "../../master-data/career-domain/career-domain.schema.js";
+import { QuestionModel } from "../assessment/question.model.js";
+import { QuestionStatus } from "../assessment/assessment-engine.enums.js";
+import { fallbackQuestionService } from "../assessment/fallback-question.service.js";
+import { PracticeQuizModel } from "./practice-quiz.model.js";
 import { roadmapRepository } from "../roadmap/roadmap.repository.js";
 import { roadmapWorkflowService } from "../roadmap/roadmap-workflow.service.js";
 import { codingChallengeRepository } from "./coding-challenge.repository.js";
@@ -148,12 +153,49 @@ class PracticeService {
       6
     );
 
+    const [domain, role] = await Promise.all([
+      journey.domainId ? CareerDomainModel.findById(journey.domainId).lean() : null,
+      journey.roleId ? CareerRoleModel.findById(journey.roleId).lean() : null,
+    ]);
+
+    const questionBankAgg = await QuestionModel.aggregate<{ _id: Types.ObjectId; count: number }>([
+      {
+        $match: {
+          skillCatalogId: { $in: skillCatalogIds },
+          status: { $in: [QuestionStatus.AI_VALIDATED, QuestionStatus.ADMIN_APPROVED] },
+          isDeleted: false,
+        },
+      },
+      { $group: { _id: "$skillCatalogId", count: { $sum: 1 } } },
+    ]);
+
+    const questionCountMap = new Map<string, number>(
+      questionBankAgg.map((entry) => [entry._id.toString(), entry.count])
+    );
+
+    const recentQuizzes = await PracticeQuizModel.find({
+      userId: new Types.ObjectId(userId),
+      careerJourneyId: journey._id,
+    })
+      .sort({ startedAt: -1 })
+      .limit(6)
+      .lean();
+
+    const isExamOrNonCodingTrack =
+      domain?.slug === "government-exams" || challenges.length === 0;
+
     return {
+      domainSlug: domain?.slug ?? "",
+      domainName: domain?.name ?? "",
+      roleSlug: role?.slug ?? "",
+      roleName: role?.name ?? "",
+      isExamOrNonCodingTrack,
       skills: skills.map((s) => ({
         id: s._id.toString(),
         name: s.name,
         slug: s.slug,
         category: s.category,
+        questionCount: questionCountMap.get(s._id.toString()) ?? 0,
       })),
       recommendedTopics,
       challenges: challenges.map((c) => ({
@@ -173,6 +215,19 @@ class PracticeService {
         correctnessScore: a.evaluation?.correctnessScore ?? null,
         codeQualityScore: a.evaluation?.codeQualityScore ?? null,
         evaluatedAt: a.evaluatedAt,
+      })),
+      recentQuizzes: recentQuizzes.map((q) => ({
+        id: q._id.toString(),
+        skillCatalogId: q.skillCatalogId.toString(),
+        skillName: q.skillName,
+        difficulty: q.difficulty,
+        totalQuestions: q.totalQuestions,
+        correctCount: q.correctCount,
+        scorePercentage: q.scorePercentage,
+        status: q.status,
+        optedInToJourney: q.optedInToJourney,
+        startedAt: q.startedAt,
+        completedAt: q.completedAt ?? null,
       })),
       recentInterviews: recentInterviews.map((i) => {
         const skill = i.skillCatalogId
@@ -1295,6 +1350,282 @@ class PracticeService {
       sessionId: session._id.toString(),
       optedInToJourney: session.optedInToJourney,
     };
+  }
+
+  async startPracticeQuiz(
+    userId: string,
+    input: {
+      careerJourneyId: string;
+      skillCatalogId: string;
+      difficulty?: string;
+      questionCount?: number;
+    }
+  ) {
+    const journey = await this.validateJourneyOwnership(
+      userId,
+      input.careerJourneyId
+    );
+
+    const skillObjectId = new Types.ObjectId(input.skillCatalogId);
+    const skill = await SkillCatalogModel.findOne({
+      _id: skillObjectId,
+      isActive: true,
+    });
+
+    if (!skill) {
+      throw new AppError(HTTP_STATUS.NOT_FOUND, "Subject / skill not found.");
+    }
+
+    const requestedCount = Math.min(Math.max(input.questionCount ?? 5, 1), 25);
+    const difficultyFilter =
+      input.difficulty && input.difficulty !== "ALL" ? input.difficulty : null;
+
+    const baseQuery: Record<string, unknown> = {
+      skillCatalogId: skillObjectId,
+      status: { $in: [QuestionStatus.AI_VALIDATED, QuestionStatus.ADMIN_APPROVED] },
+      isDeleted: false,
+      type: { $in: ["SINGLE_CHOICE", "MULTI_SELECT"] },
+    };
+
+    if (difficultyFilter) {
+      baseQuery.difficulty = difficultyFilter;
+    }
+
+    let questions = await QuestionModel.find(baseQuery)
+      .sort({ usageCount: 1, lastServedAt: 1, createdAt: 1 })
+      .limit(requestedCount);
+
+    // If difficulty filter yielded too few, broaden to all difficulties in DB before generating fallback
+    if (questions.length < requestedCount && difficultyFilter) {
+      const broadQuery = { ...baseQuery };
+      delete broadQuery.difficulty;
+      questions = await QuestionModel.find(broadQuery)
+        .sort({ usageCount: 1, lastServedAt: 1, createdAt: 1 })
+        .limit(requestedCount);
+    }
+
+    // Only synthesize deterministic fallback questions if the DB question bank has zero questions for this subject
+    if (questions.length === 0) {
+      const topics = await SkillTopicModel.find({
+        skillCatalogId: skillObjectId,
+        isActive: true,
+      }).lean();
+
+      if (topics.length > 0) {
+        await fallbackQuestionService.seedFallbackQuestions(
+          skillObjectId,
+          skill.name,
+          topics.map((t) => ({ _id: t._id, name: t.name, slug: t.slug })),
+          requestedCount
+        );
+        const retryQuery = { ...baseQuery };
+        delete retryQuery.difficulty;
+        questions = await QuestionModel.find(retryQuery)
+          .sort({ usageCount: 1, createdAt: 1 })
+          .limit(requestedCount);
+      }
+    }
+
+    if (questions.length === 0) {
+      throw new AppError(
+        HTTP_STATUS.NOT_FOUND,
+        `No practice questions are available yet for ${skill.name}.`
+      );
+    }
+
+    const now = appClock.now();
+    await QuestionModel.updateMany(
+      { _id: { $in: questions.map((q) => q._id) } },
+      { $inc: { usageCount: 1 }, $set: { lastServedAt: now } }
+    );
+
+    const quiz = await PracticeQuizModel.create({
+      userId: new Types.ObjectId(userId),
+      careerJourneyId: journey._id,
+      skillCatalogId: skillObjectId,
+      skillName: skill.name,
+      difficulty: input.difficulty ?? "ALL",
+      questionIds: questions.map((q) => q._id),
+      totalQuestions: questions.length,
+      status: "IN_PROGRESS",
+      startedAt: now,
+    });
+
+    return {
+      id: quiz._id.toString(),
+      skillCatalogId: skillObjectId.toString(),
+      skillName: skill.name,
+      difficulty: quiz.difficulty,
+      totalQuestions: quiz.totalQuestions,
+      status: quiz.status,
+      startedAt: quiz.startedAt,
+      questions: questions.map((q) => ({
+        id: q._id.toString(),
+        stem: q.stem,
+        type: q.type,
+        difficulty: q.difficulty,
+        options: (q.options || []).map((opt) => ({
+          key: opt.key,
+          text: opt.text,
+        })),
+      })),
+    };
+  }
+
+  async getPracticeQuiz(
+    userId: string,
+    careerJourneyIdStr: string,
+    quizIdStr: string
+  ) {
+    await this.validateJourneyOwnership(userId, careerJourneyIdStr);
+
+    const quiz = await PracticeQuizModel.findById(new Types.ObjectId(quizIdStr)).lean();
+    if (!quiz || quiz.userId.toString() !== userId) {
+      throw new AppError(HTTP_STATUS.NOT_FOUND, "Practice quiz not found.");
+    }
+
+    const questions = await QuestionModel.find({
+      _id: { $in: quiz.questionIds },
+    }).lean();
+
+    const questionMap = new Map(questions.map((q) => [q._id.toString(), q]));
+    const answerMap = new Map(
+      (quiz.answers || []).map((a) => [a.questionId.toString(), a])
+    );
+
+    const isCompleted = quiz.status === "COMPLETED";
+
+    return {
+      id: quiz._id.toString(),
+      skillCatalogId: quiz.skillCatalogId.toString(),
+      skillName: quiz.skillName,
+      difficulty: quiz.difficulty,
+      totalQuestions: quiz.totalQuestions,
+      correctCount: quiz.correctCount,
+      scorePercentage: quiz.scorePercentage,
+      status: quiz.status,
+      optedInToJourney: quiz.optedInToJourney,
+      startedAt: quiz.startedAt,
+      completedAt: quiz.completedAt ?? null,
+      questions: quiz.questionIds
+        .map((qid) => questionMap.get(qid.toString()))
+        .filter((q): q is NonNullable<typeof q> => Boolean(q))
+        .map((q) => {
+          const answer = answerMap.get(q._id.toString());
+          return {
+            id: q._id.toString(),
+            stem: q.stem,
+            type: q.type,
+            difficulty: q.difficulty,
+            options: (q.options || []).map((opt) => ({
+              key: opt.key,
+              text: opt.text,
+            })),
+            ...(isCompleted
+              ? {
+                  correctOptionKeys: q.correctOptionKeys ?? [],
+                  explanation: q.explanation ?? "",
+                  selectedOptionKeys: answer?.selectedOptionKeys ?? [],
+                  isCorrect: answer?.isCorrect ?? false,
+                }
+              : {}),
+          };
+        }),
+    };
+  }
+
+  async submitPracticeQuiz(
+    userId: string,
+    quizIdStr: string,
+    input: {
+      careerJourneyId: string;
+      answers: Array<{ questionId: string; selectedOptionKeys: string[] }>;
+      optInToJourney?: boolean;
+    }
+  ) {
+    const journey = await this.validateJourneyOwnership(
+      userId,
+      input.careerJourneyId
+    );
+
+    const quiz = await PracticeQuizModel.findById(new Types.ObjectId(quizIdStr));
+    if (!quiz || quiz.userId.toString() !== userId) {
+      throw new AppError(HTTP_STATUS.NOT_FOUND, "Practice quiz not found.");
+    }
+
+    if (quiz.status === "COMPLETED") {
+      return this.getPracticeQuiz(userId, input.careerJourneyId, quizIdStr);
+    }
+
+    const questions = await QuestionModel.find({
+      _id: { $in: quiz.questionIds },
+    }).lean();
+
+    const submittedMap = new Map(
+      input.answers.map((a) => [a.questionId, a.selectedOptionKeys || []])
+    );
+
+    let correctCount = 0;
+    const answerRecords: Array<{
+      questionId: Types.ObjectId;
+      selectedOptionKeys: string[];
+      isCorrect: boolean;
+    }> = [];
+
+    for (const q of questions) {
+      const selected = Array.from(
+        new Set((submittedMap.get(q._id.toString()) ?? []).map((k) => k.trim()))
+      ).sort();
+      const expected = Array.from(
+        new Set((q.correctOptionKeys ?? []).map((k) => k.trim()))
+      ).sort();
+
+      const isCorrect =
+        selected.length === expected.length &&
+        selected.every((val, idx) => val === expected[idx]);
+
+      if (isCorrect) {
+        correctCount++;
+      }
+
+      answerRecords.push({
+        questionId: q._id,
+        selectedOptionKeys: selected,
+        isCorrect,
+      });
+    }
+
+    const total = questions.length;
+    const scorePercentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+    const now = appClock.now();
+    const optIn = Boolean(input.optInToJourney);
+
+    quiz.answers = answerRecords;
+    quiz.correctCount = correctCount;
+    quiz.scorePercentage = scorePercentage;
+    quiz.status = "COMPLETED";
+    quiz.optedInToJourney = optIn;
+    quiz.completedAt = now;
+    await quiz.save();
+
+    if (optIn && questions.length > 0) {
+      const primaryTopicId = questions[0].topicId;
+      await skillEvidenceRepository.create({
+        userId: new Types.ObjectId(userId),
+        careerJourneyId: journey._id,
+        skillCatalogId: quiz.skillCatalogId,
+        topicId: primaryTopicId,
+        source: SkillEvidenceSource.ASSESSMENT,
+        sourceId: quiz._id,
+        score: scorePercentage,
+        confidence: 0.4,
+        evidenceText: `MCQ practice quiz (${quiz.skillName}): ${correctCount}/${total} (${scorePercentage}%)`,
+        scoringEligible: true,
+        observedAt: now,
+      });
+    }
+
+    return this.getPracticeQuiz(userId, input.careerJourneyId, quizIdStr);
   }
 }
 

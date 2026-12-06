@@ -1,78 +1,60 @@
 import {
+  Award,
   BarChart3,
-  ClipboardCheck,
+  BookOpenCheck,
+  Code2,
+  Compass,
   Map,
-  Target,
 } from "lucide-react";
 
 export interface Feature {
-
   title: string;
-
   description: string;
-
   highlight: string;
-
   icon: React.ElementType;
-
 }
 
 export const FEATURES: Feature[] = [
-
   {
-    title:
-      "A Roadmap Built Around You",
-
-    highlight:
-      "Personalized direction",
-
+    title: "Adaptive AI Career Discovery",
+    highlight: "Clarity before commitment",
     description:
-      "Your roadmap is shaped around your target role, current skills, available study time, and career timeline — not a generic list of technologies.",
-
-    icon:
-      Map,
+      "Not sure whether to pursue Software Engineering, Data Analytics, Design, or Government Exams like UPSC, SSC CGL, and CDS? Our conversational counselor adapts to your answers to recommend fitting tracks.",
+    icon: Compass,
   },
-
   {
-    title:
-      "Focused Weekly Execution",
-
-    highlight:
-      "Know what to work on",
-
+    title: "Personalized Roadmaps & Daily Missions",
+    highlight: "Structured execution",
     description:
-      "CareerSaathi turns your roadmap into weekly missions and structured daily tasks so you can spend less time deciding and more time making progress.",
-
-    icon:
-      Target,
+      "Your baseline assessment shapes a milestone roadmap broken into 7-day missions and daily checklists — paired with curated YouTube videos, official docs, and downloadable study notes.",
+    icon: Map,
   },
-
   {
-    title:
-      "Assessment With Reflection",
-
-    highlight:
-      "Measure more than scores",
-
+    title: "Coding Lab & MCQ Practice Bank",
+    highlight: "Hands-on mastery",
     description:
-      "Every week combines skill assessment with your own reflection on confidence, difficulty, motivation, and challenges to understand how the week actually went.",
-
-    icon:
-      ClipboardCheck,
+      "Write and test code in an in-browser Monaco editor with AI code feedback, or drill subject-wise and previous-year MCQ quizzes with instant explanations across tech and exam tracks.",
+    icon: Code2,
   },
-
   {
-    title:
-      "Progress That Shapes What Comes Next",
-
-    highlight:
-      "Continuously adaptive",
-
+    title: "3-Stage AI Mock Interviews & Rubrics",
+    highlight: "Real readiness battery",
     description:
-      "Your performance and weekly insights influence upcoming missions, helping CareerSaathi reinforce weaker areas while continuing your roadmap forward.",
-
-    icon:
-      BarChart3,
+      "Face dynamic probing follow-ups in role-aware AI mock interviews (Technical Architecture & Debugging, UPSC DAF Personality Test, CDS SSB, or SSC readiness) with multi-axis rubric scoring.",
+    icon: Award,
   },
-
+  {
+    title: "Weekly Reviews & 28-Day Audits",
+    highlight: "Continuously adaptive",
+    description:
+      "Combine Day-7 skill checks and confidence reflections to unlock AI weekly reports and monthly trajectory analytics that automatically reinforce weaker topics.",
+    icon: BarChart3,
+  },
+  {
+    title: "Multi-Track Career & Exam Support",
+    highlight: "Tech & Civil Services",
+    description:
+      "Built for Backend & Frontend Developers, Data Analysts, UI/UX Designers, Digital Marketers, and Government & Civil Services aspirants preparing for UPSC CSE, SSC CGL, and CDS.",
+    icon: BookOpenCheck,
+  },
 ];

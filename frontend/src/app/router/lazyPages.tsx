@@ -43,4 +43,5 @@ export const MonthlyReportDetailsPage = withLazy(() => import("../../features/mo
 export const ReadinessPage = withLazy(() => import("../../features/readiness/pages/ReadinessPage"));
 export const PracticeHubPage = withLazy(() => import("../../features/practice/pages/PracticeHubPage"));
 export const CodingWorkspacePage = withLazy(() => import("../../features/practice/pages/CodingWorkspacePage"));
+export const QuizWorkspacePage = withLazy(() => import("../../features/practice/pages/QuizWorkspacePage"));
 export const InterviewWorkspacePage = withLazy(() => import("../../features/practice/pages/InterviewWorkspacePage"));

@@ -44,6 +44,7 @@ import {
 
 import {
     useCreateCareerJourneyMutation,
+    useGetCareerDomainsQuery,
 } from "../api/careerSetupApi";
 
 import {
@@ -130,6 +131,12 @@ const CareerJourneyPage = () => {
 
     ] =
         useCreateCareerJourneyMutation();
+
+    const { data: domainsResponse } = useGetCareerDomainsQuery();
+    const selectedDomain = domainsResponse?.data?.find(
+        (d) => d.id === selectedDomainId
+    );
+    const isGovtExamDomain = selectedDomain?.slug === "government-exams";
 
 
     /*
@@ -373,9 +380,17 @@ const CareerJourneyPage = () => {
 
                         id="targetCompany"
 
-                        label="Target Company"
+                        label={
+                            isGovtExamDomain
+                                ? "Target Exam / Attempt (Optional)"
+                                : "Target Company"
+                        }
 
-                        placeholder="e.g. Google, Microsoft, Amazon"
+                        placeholder={
+                            isGovtExamDomain
+                                ? "e.g. UPSC CSE 2027, SSC CGL, CDS IMA"
+                                : "e.g. Google, Microsoft, Amazon"
+                        }
 
                         errorMessage={
                             errors

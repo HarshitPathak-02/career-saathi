@@ -32,6 +32,7 @@ import { roadmapRepository } from "../roadmap/roadmap.repository.js";
 import { practiceService } from "../practice/practice.service.js";
 import { interviewSessionRepository } from "../practice/interview-session.repository.js";
 import { InterviewSessionStatus } from "../practice/practice.enums.js";
+import { CareerRoleModel } from "../../master-data/career-role/career-role.schema.js";
 
 
 class MockInterviewService {
@@ -292,7 +293,80 @@ class MockInterviewService {
             session
         );
 
-        const slotDefinitions = [
+        const role = careerJourney.roleId
+            ? await CareerRoleModel.findById(careerJourney.roleId).lean()
+            : null;
+        const roleSlug = role?.slug ?? "";
+
+        const slotDefinitionsByRole: Record<string, Array<{
+            interviewNumber: number;
+            title: string;
+            description: string;
+            type: string;
+        }>> = {
+            "upsc-cse": [
+                {
+                    interviewNumber: 1,
+                    title: "Current Affairs & Governance Panel",
+                    description: "Constitutional governance, national policy, schemes, and contemporary current issues.",
+                    type: "technical",
+                },
+                {
+                    interviewNumber: 2,
+                    title: "Ethics, Integrity & Administrative Case Studies",
+                    description: "Decision-making under pressure, stakeholder ethics, and public-service integrity scenarios.",
+                    type: "technical",
+                },
+                {
+                    interviewNumber: 3,
+                    title: "UPSC DAF Personality Test Simulation",
+                    description: "Comprehensive board-style interview assessing balance, clarity, and administrative suitability.",
+                    type: "mixed",
+                },
+            ],
+            "cds-exam": [
+                {
+                    interviewNumber: 1,
+                    title: "Officer-Like Qualities & PIQ Interview",
+                    description: "Personal background, leadership examples, responsibility, and self-awareness.",
+                    type: "technical",
+                },
+                {
+                    interviewNumber: 2,
+                    title: "Defence Awareness & Current Affairs",
+                    description: "Armed forces knowledge, geopolitical affairs, and rapid-fire situational reasoning.",
+                    type: "technical",
+                },
+                {
+                    interviewNumber: 3,
+                    title: "Comprehensive SSB Personal Interview",
+                    description: "Full SSB Interviewing Officer simulation evaluating composure, clarity, and determination.",
+                    type: "mixed",
+                },
+            ],
+            "ssc-cgl": [
+                {
+                    interviewNumber: 1,
+                    title: "Quant & Reasoning Problem Solving",
+                    description: "Rapid conceptual explanation of arithmetic, geometry, and analytical reasoning methods.",
+                    type: "technical",
+                },
+                {
+                    interviewNumber: 2,
+                    title: "General Awareness, Polity & English Review",
+                    description: "Core static GK, constitutional articles, current affairs, and comprehension accuracy.",
+                    type: "technical",
+                },
+                {
+                    interviewNumber: 3,
+                    title: "Tier-1 & Tier-2 Readiness Evaluation",
+                    description: "Overall accuracy, speed strategy, and post-preference readiness review.",
+                    type: "mixed",
+                },
+            ],
+        };
+
+        const slotDefinitions = slotDefinitionsByRole[roleSlug] ?? [
             {
                 interviewNumber: 1,
                 title: "Technical & System Architecture",

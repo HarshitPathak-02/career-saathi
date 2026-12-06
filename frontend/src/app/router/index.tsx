@@ -26,6 +26,7 @@ import {
   NotFoundPage,
   PracticeHubPage,
   ProfilePage,
+  QuizWorkspacePage,
   ReadinessPage,
   RegisterPage,
   RoadmapPage,
@@ -160,6 +161,10 @@ export const router = createBrowserRouter([
           {
             path: "/practice/coding/:slug",
             element: <CodingWorkspacePage />,
+          },
+          {
+            path: "/practice/quiz/:quizId",
+            element: <QuizWorkspacePage />,
           },
           {
             path: "/practice/interview/:sessionId",

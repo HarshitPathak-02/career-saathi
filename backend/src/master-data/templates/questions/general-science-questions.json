@@ -1,0 +1,44 @@
+{
+  "skillSlug": "general-science",
+  "questions": [
+    {
+      "topicSlug": "mechanics-and-optics",
+      "difficulty": "EASY",
+      "stem": "Which optical phenomenon is primarily responsible for the twinkling of stars in the night sky?",
+      "options": [
+        { "key": "A", "text": "Atmospheric refraction of starlight" },
+        { "key": "B", "text": "Total internal reflection inside the Moon" },
+        { "key": "C", "text": "Diffraction by ocean waves" },
+        { "key": "D", "text": "Polarization of ultraviolet rays" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "As starlight passes through Earth's turbulent atmospheric layers of varying refractive indices, continuous atmospheric refraction causes twinkling."
+    },
+    {
+      "topicSlug": "everyday-chemistry",
+      "difficulty": "EASY",
+      "stem": "What is the chemical name of 'Baking Soda' commonly used in kitchens and antacids?",
+      "options": [
+        { "key": "A", "text": "Sodium bicarbonate (NaHCO3)" },
+        { "key": "B", "text": "Sodium carbonate (Na2CO3)" },
+        { "key": "C", "text": "Calcium hypochlorite (CaOCl2)" },
+        { "key": "D", "text": "Sodium hydroxide (NaOH)" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Baking soda is sodium hydrogen carbonate / sodium bicarbonate (NaHCO3); washing soda is sodium carbonate."
+    },
+    {
+      "topicSlug": "human-biology-and-diseases",
+      "difficulty": "EASY",
+      "stem": "Deficiency of Vitamin C (ascorbic acid) in the human diet leads to which disease?",
+      "options": [
+        { "key": "A", "text": "Scurvy" },
+        { "key": "B", "text": "Rickets" },
+        { "key": "C", "text": "Beriberi" },
+        { "key": "D", "text": "Goitre" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Vitamin C deficiency causes scurvy (bleeding gums and impaired collagen synthesis); Vitamin D deficiency causes rickets."
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 
-import { AlertCircle, Sparkles } from "lucide-react";
+import { AlertCircle, Loader2, Sparkles } from "lucide-react";
 
+import Button from "../../../components/ui/Button/Button";
 import Progress from "../../../components/ui/Progress/Progress";
 
 import {
-  DISCOVERY_MAX_ANSWERS,
   DISCOVERY_MIN_ANSWERS,
   DISCOVERY_QUICK_REPLIES,
   DISCOVERY_STAGE_LABELS,
@@ -77,6 +77,23 @@ const DiscoveryChatPanel = ({
   const answerCount = messages.filter(
     (message) => message.senderRole === "user",
   ).length;
+
+  const latestAssistantMessage = [...messages]
+    .reverse()
+    .find((message) => message.senderRole === "assistant");
+
+  const rawSuggestedReplies = latestAssistantMessage?.metadata?.suggestedReplies;
+  const dynamicQuickReplies = Array.isArray(rawSuggestedReplies)
+    ? rawSuggestedReplies.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+    : [];
+
+  const quickReplies =
+    dynamicQuickReplies.length > 0
+      ? dynamicQuickReplies
+      : (DISCOVERY_QUICK_REPLIES[session.currentStage] ?? []);
+
+  const canRequestRecommendationsEarly =
+    !isWrapUp && answerCount >= DISCOVERY_MIN_ANSWERS;
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -150,10 +167,35 @@ const DiscoveryChatPanel = ({
         />
 
         {!isWrapUp && (
-          <p className="mt-2 text-xs text-slate-500">
-            A few thoughtful answers are enough — usually {DISCOVERY_MIN_ANSWERS}{" "}
-            to {DISCOVERY_MAX_ANSWERS}.
-          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-slate-500">
+              Adaptive career counseling — share concise, honest answers and ask anything you&apos;re unsure about.
+            </p>
+
+            {canRequestRecommendationsEarly && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={onGenerateRecommendations}
+                disabled={isSending || isGeneratingRecommendations}
+              >
+                <span className="inline-flex items-center gap-1.5 text-xs">
+                  {isGeneratingRecommendations ? (
+                    <>
+                      <Loader2 size={13} className="animate-spin" />
+                      Preparing matches...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles size={13} />
+                      Get Career Matches Now
+                    </>
+                  )}
+                </span>
+              </Button>
+            )}
+          </div>
         )}
       </div>
 
@@ -222,7 +264,7 @@ const DiscoveryChatPanel = ({
         <div className="border-t border-slate-200 p-4 sm:p-5">
           <DiscoveryComposer
             isSending={isSending}
-            quickReplies={DISCOVERY_QUICK_REPLIES[session.currentStage] ?? []}
+            quickReplies={quickReplies}
             onSend={onSend}
           />
         </div>

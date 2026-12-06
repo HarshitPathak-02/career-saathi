@@ -30,6 +30,11 @@ export const CAREER_DOMAIN_SEED = [
     slug: CareerDomainSlug.MARKETING,
     description: "Digital Marketing Career Path",
   },
+  {
+    name: CareerDomainName.GOVERNMENT_EXAMS,
+    slug: CareerDomainSlug.GOVERNMENT_EXAMS,
+    description: "UPSC, SSC CGL, CDS and Central Civil/Defence Services Preparation",
+  },
 ];
 
 export const seedCareerDomains = async () => {

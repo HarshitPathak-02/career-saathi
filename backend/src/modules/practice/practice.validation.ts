@@ -58,3 +58,31 @@ export const submitInterviewAnswerSchema = Joi.object({
 export const getInterviewSessionQuerySchema = Joi.object({
   careerJourneyId: objectIdSchema.required(),
 });
+
+export const startQuizSchema = Joi.object({
+  careerJourneyId: objectIdSchema.required(),
+  skillCatalogId: objectIdSchema.required(),
+  difficulty: Joi.string().valid("ALL", "EASY", "MEDIUM", "HARD").default("ALL"),
+  questionCount: Joi.number().integer().min(1).max(25).default(5),
+});
+
+export const quizIdParamSchema = Joi.object({
+  quizId: objectIdSchema.required(),
+});
+
+export const getQuizSessionQuerySchema = Joi.object({
+  careerJourneyId: objectIdSchema.required(),
+});
+
+export const submitQuizSchema = Joi.object({
+  careerJourneyId: objectIdSchema.required(),
+  answers: Joi.array()
+    .items(
+      Joi.object({
+        questionId: objectIdSchema.required(),
+        selectedOptionKeys: Joi.array().items(Joi.string().trim().min(1).max(10)).default([]),
+      })
+    )
+    .required(),
+  optInToJourney: Joi.boolean().default(false),
+});

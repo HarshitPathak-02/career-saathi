@@ -5,6 +5,7 @@ import {
 import {
   ArrowRight,
   Menu,
+  Smartphone,
   X,
 } from "lucide-react";
 
@@ -12,12 +13,15 @@ import {
   Link,
 } from "react-router-dom";
 
+import MobileAppDownloadModal from "../../../../../components/ui/MobileAppDownloadModal";
+
 const MobileMenu = () => {
 
   const [
     open,
     setOpen,
   ] = useState(false);
+  const [appModalOpen, setAppModalOpen] = useState(false);
 
   const closeMenu = () => {
 
@@ -144,6 +148,8 @@ const MobileMenu = () => {
                 href="#weekly-insights"
                 onClick={closeMenu}
                 className="
+                                    border-b
+                                    border-slate-100
                                     py-4
                                     text-sm
                                     font-semibold
@@ -151,6 +157,19 @@ const MobileMenu = () => {
                                 "
               >
                 Weekly Insights
+              </a>
+
+              <a
+                href="#readiness"
+                onClick={closeMenu}
+                className="
+                                    py-4
+                                    text-sm
+                                    font-semibold
+                                    text-slate-700
+                                "
+              >
+                Mock Interviews
               </a>
 
             </nav>
@@ -164,6 +183,34 @@ const MobileMenu = () => {
                                 gap-3
                             "
             >
+
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  setAppModalOpen(true);
+                }}
+                className="
+                                    flex
+                                    items-center
+                                    justify-center
+                                    gap-2
+                                    rounded-xl
+                                    border
+                                    border-blue-200
+                                    bg-blue-50
+                                    px-5
+                                    py-3
+                                    text-sm
+                                    font-semibold
+                                    text-blue-700
+                                    transition
+                                    hover:bg-blue-100
+                                "
+              >
+                <Smartphone size={16} />
+                <span>Download CareerSaathi App</span>
+              </button>
 
               <Link
                 to="/login"
@@ -220,6 +267,11 @@ const MobileMenu = () => {
         </div>
 
       )}
+
+      <MobileAppDownloadModal
+        open={appModalOpen}
+        onClose={() => setAppModalOpen(false)}
+      />
 
     </>
 

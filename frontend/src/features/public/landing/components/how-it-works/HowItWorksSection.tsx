@@ -204,9 +204,9 @@ const HowItWorksSection = () => {
           className="
                         mx-auto
                         grid
-                        max-w-3xl
+                        max-w-5xl
                         gap-6
-                        md:grid-cols-2
+                        md:grid-cols-3
                     "
         >
 

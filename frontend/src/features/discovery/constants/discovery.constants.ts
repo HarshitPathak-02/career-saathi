@@ -11,9 +11,9 @@ export const DISCOVERY_STAGE_LABELS: Record<DiscoveryStage, string> = {
   completed: "Discovery complete",
 };
 
-export const DISCOVERY_MIN_ANSWERS = 6;
+export const DISCOVERY_MIN_ANSWERS = 2;
 
-export const DISCOVERY_MAX_ANSWERS = 12;
+export const DISCOVERY_MAX_ANSWERS = 15;
 
 export const DISCOVERY_QUICK_REPLIES: Partial<
   Record<DiscoveryStage, string[]>
@@ -58,7 +58,7 @@ export const getDiscoveryProgress = (
   }
 
   return Math.min(
-    Math.round((answerCount / DISCOVERY_MIN_ANSWERS) * 100),
+    Math.round((answerCount / 5) * 100),
     90
   );
 };

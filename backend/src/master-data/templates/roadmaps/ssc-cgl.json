@@ -1,0 +1,87 @@
+{
+  "roleSlug": "ssc-cgl",
+  "title": "SSC CGL (Tier-1 & Tier-2) - Master Track",
+  "description": "Speed-and-accuracy preparation plan for SSC CGL covering Quantitative Aptitude, General Intelligence & Reasoning, English Comprehension, General Awareness, and Computer Knowledge.",
+  "version": 1,
+  "roadmapItems": [
+    {
+      "order": 1,
+      "type": "TOPIC",
+      "skillSlug": "quantitative-aptitude",
+      "title": "Quantitative Aptitude: Arithmetic & Advance Math",
+      "description": "Percentages, ratio, profit & loss, time-work, geometry, mensuration, and trigonometry.",
+      "estimatedHours": 45,
+      "aiReason": "Highest weightage scoring section across Tier-1 and Tier-2."
+    },
+    {
+      "order": 2,
+      "type": "TOPIC",
+      "skillSlug": "logical-reasoning",
+      "title": "General Intelligence & Reasoning",
+      "description": "Number/letter series, analogies, syllogisms, coding-decoding, puzzles, and non-verbal reasoning.",
+      "estimatedHours": 30,
+      "aiReason": "High-accuracy, fast-scoring section when practiced with timed drills."
+    },
+    {
+      "order": 3,
+      "type": "TOPIC",
+      "skillSlug": "verbal-ability",
+      "title": "English Grammar, Vocabulary & Comprehension",
+      "description": "Error spotting, sentence improvement, idioms, synonyms/antonyms, cloze tests, and RCs.",
+      "estimatedHours": 35,
+      "aiReason": "Carries maximum single-subject weightage in SSC CGL Tier-2."
+    },
+    {
+      "order": 4,
+      "type": "PROJECT",
+      "title": "Tier-1 Speed Drill (60-Minute PYQ Set)",
+      "description": "Complete two 100-question SSC CGL Tier-1 previous year papers focusing on speed and zero negative marks.",
+      "estimatedHours": 15,
+      "aiReason": "Builds pacing under the strict 60-minute Tier-1 clock."
+    },
+    {
+      "order": 5,
+      "type": "TOPIC",
+      "skillSlug": "indian-polity",
+      "title": "Static GK: Indian Polity & Modern History",
+      "description": "Key Articles, Amendments, Parliament, freedom struggle milestones, and historical chronology.",
+      "estimatedHours": 25,
+      "aiReason": "Core high-yield General Awareness topics in SSC exams."
+    },
+    {
+      "order": 6,
+      "type": "TOPIC",
+      "skillSlug": "geography",
+      "title": "Static GK: Geography, Economy & General Science",
+      "description": "Rivers, national parks, five-year plans, RBI basics, human biology, and everyday physics/chemistry.",
+      "estimatedHours": 25,
+      "aiReason": "Covers static GK questions frequently repeated across SSC shifts."
+    },
+    {
+      "order": 7,
+      "type": "TOPIC",
+      "skillSlug": "current-affairs",
+      "title": "Current Affairs, Awards, Sports & Schemes",
+      "description": "Last 8-12 months of national events, appointments, books, sports, and government initiatives.",
+      "estimatedHours": 20,
+      "aiReason": "Captures dynamic GA questions that separate top-rankers."
+    },
+    {
+      "order": 8,
+      "type": "TOPIC",
+      "skillSlug": "computer-awareness",
+      "title": "Computer Knowledge & Tier-2 Qualifying Prep",
+      "description": "CPU/memory, MS Office shortcuts, networking protocols, and cyber security basics.",
+      "estimatedHours": 15,
+      "aiReason": "Mandatory qualifying module in SSC CGL Tier-2 for key posts."
+    },
+    {
+      "order": 9,
+      "type": "PROJECT",
+      "title": "Tier-2 Full Mock Simulation & Error Audit",
+      "description": "Attempt a complete Tier-2 Paper-I mock test with percentile analysis and weak-topic revision.",
+      "estimatedHours": 20,
+      "aiReason": "Validates final merit readiness across all Tier-2 sections."
+    }
+  ]
+}

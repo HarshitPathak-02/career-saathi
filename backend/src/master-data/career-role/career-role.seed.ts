@@ -48,6 +48,27 @@ export const CAREER_ROLE_SEED = [
             "Grow audiences and campaigns through content, search, social, and analytics.",
         domainSlug: "digital-marketing",
     },
+    {
+        name: CareerRoleName.UPSC_CSE,
+        slug: CareerRoleSlug.UPSC_CSE,
+        description:
+            "Prepare for UPSC Civil Services Prelims, Mains, CSAT, and Personality Test (IAS/IPS/IFS).",
+        domainSlug: "government-exams",
+    },
+    {
+        name: CareerRoleName.SSC_CGL,
+        slug: CareerRoleSlug.SSC_CGL,
+        description:
+            "Prepare for SSC Combined Graduate Level Tier-1 and Tier-2 across Quant, Reasoning, English, and GS.",
+        domainSlug: "government-exams",
+    },
+    {
+        name: CareerRoleName.CDS_EXAM,
+        slug: CareerRoleSlug.CDS_EXAM,
+        description:
+            "Prepare for UPSC Combined Defence Services written exam (GK, English, Elementary Math) and SSB Interview.",
+        domainSlug: "government-exams",
+    },
 ];
 
 export const seedCareerRoles = async (): Promise<void> => {

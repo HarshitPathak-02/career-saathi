@@ -1,0 +1,57 @@
+{
+  "skillSlug": "indian-polity",
+  "questions": [
+    {
+      "topicSlug": "constitutional-framework",
+      "difficulty": "EASY",
+      "stem": "Which Constitutional Amendment Act added the words 'Socialist', 'Secular', and 'Integrity' to the Preamble of the Indian Constitution?",
+      "options": [
+        { "key": "A", "text": "42nd Constitutional Amendment Act, 1976" },
+        { "key": "B", "text": "44th Constitutional Amendment Act, 1978" },
+        { "key": "C", "text": "24th Constitutional Amendment Act, 1971" },
+        { "key": "D", "text": "73rd Constitutional Amendment Act, 1992" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "The 42nd Amendment Act (1976) amended the Preamble to add 'Socialist', 'Secular', and 'Integrity'."
+    },
+    {
+      "topicSlug": "fundamental-rights-and-dpsp",
+      "difficulty": "MEDIUM",
+      "stem": "Under which Article of the Indian Constitution can a citizen directly move the Supreme Court for the enforcement of Fundamental Rights?",
+      "options": [
+        { "key": "A", "text": "Article 32" },
+        { "key": "B", "text": "Article 226" },
+        { "key": "C", "text": "Article 136" },
+        { "key": "D", "text": "Article 143" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Article 32 provides the Right to Constitutional Remedies directly before the Supreme Court; Article 226 applies to High Courts."
+    },
+    {
+      "topicSlug": "parliament-and-executive",
+      "difficulty": "MEDIUM",
+      "stem": "Who certifies whether a Bill introduced in the Lok Sabha is a Money Bill under Article 110 of the Constitution?",
+      "options": [
+        { "key": "A", "text": "The Speaker of the Lok Sabha" },
+        { "key": "B", "text": "The President of India" },
+        { "key": "C", "text": "The Union Finance Minister" },
+        { "key": "D", "text": "The Chairman of the Rajya Sabha" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Under Article 110(3), the decision of the Speaker of the Lok Sabha on whether a Bill is a Money Bill is final."
+    },
+    {
+      "topicSlug": "judiciary-and-federalism",
+      "difficulty": "HARD",
+      "stem": "In which landmark judgment did the Supreme Court propound the 'Basic Structure Doctrine' of the Indian Constitution?",
+      "options": [
+        { "key": "A", "text": "Kesavananda Bharati v. State of Kerala (1973)" },
+        { "key": "B", "text": "Golaknath v. State of Punjab (1967)" },
+        { "key": "C", "text": "Minerva Mills v. Union of India (1980)" },
+        { "key": "D", "text": "A.K. Gopalan v. State of Madras (1950)" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "In Kesavananda Bharati (1973), a 13-judge bench held that Parliament cannot alter the basic structure of the Constitution."
+    }
+  ]
+}

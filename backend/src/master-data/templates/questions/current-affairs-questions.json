@@ -1,0 +1,44 @@
+{
+  "skillSlug": "current-affairs",
+  "questions": [
+    {
+      "topicSlug": "national-governance-and-schemes",
+      "difficulty": "EASY",
+      "stem": "Which central portal serves as the official press release platform of the Government of India for policy announcements and cabinet decisions?",
+      "options": [
+        { "key": "A", "text": "Press Information Bureau (PIB)" },
+        { "key": "B", "text": "Securities and Exchange Board of India (SEBI)" },
+        { "key": "C", "text": "Election Commission Bulletin" },
+        { "key": "D", "text": "Reserve Bank Payment Gateway" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "The Press Information Bureau (PIB) is the nodal agency of the Government of India for disseminating official cabinet and ministry releases."
+    },
+    {
+      "topicSlug": "international-relations",
+      "difficulty": "MEDIUM",
+      "stem": "Which grouping of countries is collectively referred to as the 'Quad' (Quadrilateral Security Dialogue)?",
+      "options": [
+        { "key": "A", "text": "India, Australia, Japan, and the United States" },
+        { "key": "B", "text": "India, Russia, China, and Brazil" },
+        { "key": "C", "text": "India, France, Germany, and the United Kingdom" },
+        { "key": "D", "text": "India, Nepal, Bhutan, and Sri Lanka" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "The Quad brings together India, Australia, Japan, and the United States for Indo-Pacific cooperation."
+    },
+    {
+      "topicSlug": "science-and-defence-updates",
+      "difficulty": "EASY",
+      "stem": "Which organization is India's primary national space agency responsible for the Chandrayaan and Aditya-L1 missions?",
+      "options": [
+        { "key": "A", "text": "ISRO (Indian Space Research Organisation)" },
+        { "key": "B", "text": "DRDO (Defence Research and Development Organisation)" },
+        { "key": "C", "text": "BARC (Bhabha Atomic Research Centre)" },
+        { "key": "D", "text": "CSIR (Council of Scientific and Industrial Research)" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "ISRO planned and executed Chandrayaan-3 and Aditya-L1; DRDO focuses on defence R&D."
+    }
+  ]
+}

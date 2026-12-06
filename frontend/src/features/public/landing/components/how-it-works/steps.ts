@@ -1,88 +1,60 @@
 import {
+  Award,
   ClipboardCheck,
-  RefreshCw,
-  Route,
-  Target,
+  Code2,
+  Compass,
   ListChecks,
+  Route,
 } from "lucide-react";
 
 export interface Step {
-
   id: number;
-
   title: string;
-
   description: string;
-
   icon: React.ElementType;
-
 }
 
 export const STEPS: Step[] = [
-
   {
     id: 1,
-
-    title:
-      "Tell Us Where You Want to Go",
-
+    title: "Discover Your Ideal Direction",
     description:
-      "Share your career goal, current skills, available study time, and target timeline so CareerSaathi understands where you are starting from.",
-
-    icon:
-      Target,
+      "Chat with our adaptive AI career counselor if you feel unsure, or directly pick your target track across Tech, Data, Design, Marketing, or UPSC / SSC CGL / CDS.",
+    icon: Compass,
   },
-
   {
     id: 2,
-
-    title:
-      "Get Your Personalized Roadmap",
-
+    title: "Diagnose Skills & Build Your Roadmap",
     description:
-      "CareerSaathi turns your goal and current skill level into a structured learning roadmap with clear milestones and priorities.",
-
-    icon:
-      Route,
+      "Optionally upload your resume, complete your initial skill assessment, and get a tailored milestone roadmap matched to your timeline and daily hours.",
+    icon: Route,
   },
-
   {
     id: 3,
-
-    title:
-      "Work Through Weekly Missions",
-
+    title: "Execute Daily Missions & Resources",
     description:
-      "Your roadmap becomes focused weekly missions and daily tasks, giving you a clear answer to what you should work on today.",
-
-    icon:
-      ListChecks,
+      "Follow focused 7-day missions with daily checklists, curated YouTube lectures, official documentation, and downloadable study notes.",
+    icon: ListChecks,
   },
-
   {
     id: 4,
-
-    title:
-      "Assess & Reflect Every Week",
-
+    title: "Drill in Coding, MCQ & Viva Labs",
     description:
-      "At the end of each week, record your assessment results and reflect on your confidence, challenges, and learning experience.",
-
-    icon:
-      ClipboardCheck,
+      "Solve challenges in the in-browser code editor with AI mentor reviews, attempt subject-wise MCQ & PYQ quizzes, and sharpen explanations in voice or text drills.",
+    icon: Code2,
   },
-
   {
     id: 5,
-
-    title:
-      "Your Next Week Adapts to You",
-
+    title: "Weekly Reviews & Monthly Audits",
     description:
-      "CareerSaathi analyzes your performance, identifies areas that need revision, and uses those insights to shape your next mission.",
-
-    icon:
-      RefreshCw,
+      "Complete Day-7 assessments and reflections to receive AI weekly reports and 28-day monthly progress audits that adapt your next mission.",
+    icon: ClipboardCheck,
   },
-
+  {
+    id: 6,
+    title: "Clear AI Mock Interviews & Certify",
+    description:
+      "Complete the 3-stage official AI Mock Interview battery, log external mocks, and earn Job/Exam Readiness certification or an adaptive remediation plan.",
+    icon: Award,
+  },
 ];

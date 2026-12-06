@@ -1,0 +1,96 @@
+{
+  "roleSlug": "upsc-cse",
+  "title": "UPSC Civil Services (Prelims + Mains) - Master Track",
+  "description": "Structured UPSC CSE preparation covering NCERT foundations, Indian Polity, Modern History, Geography, Economy, Environment, CSAT, Current Affairs, and Ethics/Essay.",
+  "version": 1,
+  "roadmapItems": [
+    {
+      "order": 1,
+      "type": "TOPIC",
+      "skillSlug": "indian-polity",
+      "title": "Indian Polity, Constitution & Governance",
+      "description": "Constitutional framework, Fundamental Rights, DPSP, Parliament, Judiciary, and Federalism.",
+      "estimatedHours": 45,
+      "aiReason": "High-weightage, predictable Prelims and GS-II Mains pillar."
+    },
+    {
+      "order": 2,
+      "type": "TOPIC",
+      "skillSlug": "modern-history",
+      "title": "Modern Indian History & National Movement",
+      "description": "1857 revolt, socio-religious reforms, freedom struggle phases, and constitutional acts.",
+      "estimatedHours": 40,
+      "aiReason": "Consistent core segment across Prelims and GS-I Mains."
+    },
+    {
+      "order": 3,
+      "type": "TOPIC",
+      "skillSlug": "geography",
+      "title": "Indian & World Geography (NCERT Mastery)",
+      "description": "Geomorphology, climatology, Indian physiography, monsoon systems, and resource mapping.",
+      "estimatedHours": 35,
+      "aiReason": "Conceptual clarity builds strong base for Environment and Agriculture."
+    },
+    {
+      "order": 4,
+      "type": "TOPIC",
+      "skillSlug": "indian-economy",
+      "title": "Indian Economy, Budget & Monetary Policy",
+      "description": "GDP, RBI monetary tools, Union Budget, fiscal deficit, banking, and external sector.",
+      "estimatedHours": 40,
+      "aiReason": "Crucial for Prelims conceptual traps and GS-III Mains."
+    },
+    {
+      "order": 5,
+      "type": "PROJECT",
+      "title": "GS Prelims Sectional PYQ Diagnostic Milestone",
+      "description": "Solve 100 timed UPSC PYQs across Polity, History, Geography, and Economy with error-log review.",
+      "estimatedHours": 15,
+      "aiReason": "Benchmarks factual retention and elimination accuracy under exam pressure."
+    },
+    {
+      "order": 6,
+      "type": "TOPIC",
+      "skillSlug": "environment-ecology",
+      "title": "Environment, Biodiversity & Climate Conventions",
+      "description": "Ecosystems, National Parks, IUCN status, UNFCCC/COP summits, and environmental laws.",
+      "estimatedHours": 30,
+      "aiReason": "One of the highest-yielding Prelims sections due to IFoS overlap."
+    },
+    {
+      "order": 7,
+      "type": "TOPIC",
+      "skillSlug": "current-affairs",
+      "title": "Current Affairs, PIB & Government Schemes",
+      "description": "Daily newspaper synthesis, PIB releases, international groupings, and flagship schemes.",
+      "estimatedHours": 35,
+      "aiReason": "Connects static GS concepts with contemporary policy and governance."
+    },
+    {
+      "order": 8,
+      "type": "TOPIC",
+      "skillSlug": "csat-aptitude",
+      "title": "CSAT Paper-II: Comprehension & Numeracy",
+      "description": "Inference-based passages, number system, percentages, and logical deductions.",
+      "estimatedHours": 25,
+      "aiReason": "Qualifying Paper-II has become increasingly decisive in recent UPSC Prelims."
+    },
+    {
+      "order": 9,
+      "type": "TOPIC",
+      "skillSlug": "ethics-and-essay",
+      "title": "GS-IV Ethics Case Studies & Essay Frameworks",
+      "description": "Ethical theories, administrative values, stakeholder case studies, and philosophical essays.",
+      "estimatedHours": 30,
+      "aiReason": "High-scoring Mains differentiator that rewards structured thinking."
+    },
+    {
+      "order": 10,
+      "type": "PROJECT",
+      "title": "Full-Length Prelims + Mains Mock Simulation",
+      "description": "Attempt a full GS + CSAT Prelims simulation followed by 2 timed Mains answer-writing papers.",
+      "estimatedHours": 25,
+      "aiReason": "Builds stamina, time management, and interview-ready clarity."
+    }
+  ]
+}

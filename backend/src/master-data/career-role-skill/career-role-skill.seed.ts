@@ -837,6 +837,51 @@ export const CAREER_ROLE_SKILL_SEED = [
     priority: SkillPriority.LOW,
     isMandatory: false,
   },
+
+  // ==========================
+  // UPSC CSE Aspirant
+  // ==========================
+
+  { roleSlug: "upsc-cse", skillSlug: "indian-polity", displayOrder: 1, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "modern-history", displayOrder: 2, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "geography", displayOrder: 3, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "indian-economy", displayOrder: 4, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "environment-ecology", displayOrder: 5, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "current-affairs", displayOrder: 6, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "general-science", displayOrder: 7, priority: SkillPriority.MEDIUM, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "csat-aptitude", displayOrder: 8, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "upsc-cse", skillSlug: "ethics-and-essay", displayOrder: 9, priority: SkillPriority.MEDIUM, isMandatory: false },
+  { roleSlug: "upsc-cse", skillSlug: "english-communication", displayOrder: 10, priority: SkillPriority.MEDIUM, isMandatory: false },
+
+  // ==========================
+  // SSC CGL Aspirant
+  // ==========================
+
+  { roleSlug: "ssc-cgl", skillSlug: "quantitative-aptitude", displayOrder: 1, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "logical-reasoning", displayOrder: 2, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "verbal-ability", displayOrder: 3, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "indian-polity", displayOrder: 4, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "modern-history", displayOrder: 5, priority: SkillPriority.MEDIUM, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "geography", displayOrder: 6, priority: SkillPriority.MEDIUM, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "indian-economy", displayOrder: 7, priority: SkillPriority.MEDIUM, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "general-science", displayOrder: 8, priority: SkillPriority.MEDIUM, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "current-affairs", displayOrder: 9, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "ssc-cgl", skillSlug: "computer-awareness", displayOrder: 10, priority: SkillPriority.MEDIUM, isMandatory: false },
+
+  // ==========================
+  // CDS Aspirant
+  // ==========================
+
+  { roleSlug: "cds-exam", skillSlug: "elementary-mathematics", displayOrder: 1, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "verbal-ability", displayOrder: 2, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "indian-polity", displayOrder: 3, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "modern-history", displayOrder: 4, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "geography", displayOrder: 5, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "general-science", displayOrder: 6, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "indian-economy", displayOrder: 7, priority: SkillPriority.MEDIUM, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "current-affairs", displayOrder: 8, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "defence-and-ssb", displayOrder: 9, priority: SkillPriority.HIGH, isMandatory: true },
+  { roleSlug: "cds-exam", skillSlug: "english-communication", displayOrder: 10, priority: SkillPriority.MEDIUM, isMandatory: false },
 ];
 
 export const seedCareerRoleSkills = async (): Promise<void> => {

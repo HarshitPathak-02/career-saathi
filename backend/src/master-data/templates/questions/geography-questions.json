@@ -1,0 +1,57 @@
+{
+  "skillSlug": "geography",
+  "questions": [
+    {
+      "topicSlug": "geomorphology-and-climatology",
+      "difficulty": "EASY",
+      "stem": "Which layer of the Earth's atmosphere contains almost all weather phenomena such as clouds, rainfall, and storms?",
+      "options": [
+        { "key": "A", "text": "Troposphere" },
+        { "key": "B", "text": "Stratosphere" },
+        { "key": "C", "text": "Mesosphere" },
+        { "key": "D", "text": "Thermosphere" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "The Troposphere is the lowest layer of the atmosphere where weather systems and most atmospheric water vapor reside."
+    },
+    {
+      "topicSlug": "indian-physiography-and-drainage",
+      "difficulty": "MEDIUM",
+      "stem": "Which of the following Peninsular Indian rivers flows westward through a rift valley into the Arabian Sea?",
+      "options": [
+        { "key": "A", "text": "Narmada" },
+        { "key": "B", "text": "Godavari" },
+        { "key": "C", "text": "Krishna" },
+        { "key": "D", "text": "Mahanadi" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Narmada and Tapi are major west-flowing Peninsular rivers that flow through rift valleys into the Arabian Sea."
+    },
+    {
+      "topicSlug": "monsoon-and-soils",
+      "difficulty": "MEDIUM",
+      "stem": "Black cotton soil (Regur) in the Deccan Plateau is primarily formed by the weathering of which type of rock?",
+      "options": [
+        { "key": "A", "text": "Basaltic volcanic lava rocks" },
+        { "key": "B", "text": "Alluvial river silt" },
+        { "key": "C", "text": "Metamorphic marble" },
+        { "key": "D", "text": "Wind-blown desert loess" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Deccan Trap basaltic lava weathered over time to produce moisture-retentive Regur (black cotton) soil."
+    },
+    {
+      "topicSlug": "resources-and-agriculture",
+      "difficulty": "EASY",
+      "stem": "Which crop is primarily grown during the Kharif (monsoon) season in India?",
+      "options": [
+        { "key": "A", "text": "Rice (Paddy)" },
+        { "key": "B", "text": "Wheat" },
+        { "key": "C", "text": "Mustard" },
+        { "key": "D", "text": "Barley" }
+      ],
+      "correctOptionKeys": ["A"],
+      "explanation": "Rice, maize, cotton, and bajra are Kharif crops sown with the onset of the southwest monsoon; wheat and mustard are Rabi crops."
+    }
+  ]
+}

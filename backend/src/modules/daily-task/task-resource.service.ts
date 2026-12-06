@@ -189,6 +189,76 @@ const CURATED_KNOWLEDGE_BASE: CuratedResourceItem[] = [
             provider: "GeeksforGeeks",
         },
     },
+    {
+        keywords: ["polity", "constitution", "parliament", "fundamental rights", "governance", "upsc"],
+        video: {
+            title: "Indian Polity & Constitution Complete Marathon",
+            url: "https://www.youtube.com/watch?v=3K8gU7vG6cM",
+            provider: "UPSC Learning (YouTube)",
+            estimatedMinutes: 45,
+        },
+        documentation: {
+            title: "Official NCERT Textbooks & Constitution Reference",
+            url: "https://ncert.nic.in/textbook.php",
+            provider: "NCERT Official",
+        },
+    },
+    {
+        keywords: ["history", "national movement", "1857", "reforms", "freedom struggle"],
+        video: {
+            title: "Modern Indian History Revision Lecture",
+            url: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+            provider: "YouTube Learning",
+            estimatedMinutes: 40,
+        },
+        documentation: {
+            title: "NCERT History Official E-Books",
+            url: "https://ncert.nic.in/textbook.php",
+            provider: "NCERT Official",
+        },
+    },
+    {
+        keywords: ["geography", "monsoon", "rivers", "economy", "fiscal", "monetary", "pib", "current affairs", "environment"],
+        video: {
+            title: "Geography, Economy & Current Affairs Foundation",
+            url: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+            provider: "YouTube Learning",
+            estimatedMinutes: 40,
+        },
+        documentation: {
+            title: "Press Information Bureau (PIB) & NCERT Portal",
+            url: "https://pib.gov.in/",
+            provider: "Government of India (PIB)",
+        },
+    },
+    {
+        keywords: ["quantitative", "aptitude", "reasoning", "syllogism", "ssc", "csat", "arithmetic", "trigonometry"],
+        video: {
+            title: "Quantitative Aptitude & Reasoning Concepts",
+            url: "https://www.youtube.com/watch?v=8hly31xKli0",
+            provider: "YouTube Learning",
+            estimatedMinutes: 40,
+        },
+        documentation: {
+            title: "GeeksforGeeks Aptitude & Reasoning Practice",
+            url: "https://www.geeksforgeeks.org/aptitude-questions-and-answers/",
+            provider: "GeeksforGeeks",
+        },
+    },
+    {
+        keywords: ["cds", "ssb", "defence", "armed forces", "olq", "ppdt", "oir"],
+        video: {
+            title: "CDS & SSB Interview Preparation Overview",
+            url: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+            provider: "YouTube Learning",
+            estimatedMinutes: 35,
+        },
+        documentation: {
+            title: "UPSC Official Examination Notifications & Syllabus",
+            url: "https://upsc.gov.in/",
+            provider: "UPSC Official",
+        },
+    },
 ];
 
 class TaskResourceService {

@@ -38,6 +38,7 @@ export interface DiscoveryAssistantMessageOutput {
 export interface DiscoveryCounselorOutput extends DiscoveryAssistantMessageOutput {
   isReadyForRecommendations: boolean;
   coveredTopics: string[];
+  suggestedReplies?: string[];
 }
 
 export interface DiscoveryCandidateSuggestion {
