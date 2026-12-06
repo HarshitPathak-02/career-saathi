@@ -37,6 +37,15 @@ export interface CreateCareerJourneyRequest {
   preferredLanguage: PreferredLanguage;
 }
 
+export interface UpdateCareerJourneyRequest {
+  domainId?: string;
+  roleId?: string;
+  targetCompany?: string;
+  targetDurationMonths?: number;
+  dailyStudyHours?: number;
+  preferredLanguage?: PreferredLanguage;
+}
+
 export interface CareerJourney {
   _id: string;
   userId: string;

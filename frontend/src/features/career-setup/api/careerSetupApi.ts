@@ -10,6 +10,7 @@ import type {
   CareerRole,
   CareerRoleSkill,
   CreateCareerJourneyRequest,
+  UpdateCareerJourneyRequest,
 } from "../types/careerSetup.types";
 
 export const careerSetupApi = baseApi.injectEndpoints({
@@ -58,7 +59,19 @@ export const careerSetupApi = baseApi.injectEndpoints({
         method: "POST",
         data,
       }),
-      invalidatesTags: ["CareerJourney"],
+      invalidatesTags: ["CareerJourney", "Workspace"],
+    }),
+
+    updateCareerJourney: builder.mutation<
+      ApiResponse<CareerJourney>,
+      { careerJourneyId: string; data: UpdateCareerJourneyRequest }
+    >({
+      query: ({ careerJourneyId, data }) => ({
+        url: `/career-journeys/${careerJourneyId}`,
+        method: "PATCH",
+        data,
+      }),
+      invalidatesTags: ["CareerJourney", "Workspace"],
     }),
   }),
 });
@@ -69,4 +82,5 @@ export const {
   useGetCareerRoleSkillsQuery,
   useGetActiveCareerJourneyQuery,
   useCreateCareerJourneyMutation,
+  useUpdateCareerJourneyMutation,
 } = careerSetupApi;

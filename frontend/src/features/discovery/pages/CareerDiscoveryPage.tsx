@@ -20,9 +20,14 @@ import { useGetWorkspaceQuery } from "../../workspace/api/workspaceApi";
 
 import { resetInitialAssessment } from "../../initial-assessment/slice/initialAssessmentSlice";
 
+import { useUpdateCareerJourneyMutation } from "../../career-setup/api/careerSetupApi";
+
+import { PreferredLanguage } from "../../career-setup/constants/enums";
+
 import {
   setSelectedDomain,
   setSelectedRole,
+  updateCareerJourneyForm,
 } from "../../career-setup/slice/careerSetupSlice";
 
 import {
@@ -60,9 +65,40 @@ const CareerDiscoveryPage = () => {
 
   const [actionError, setActionError] = useState<string | null>(null);
 
+  const [selectedJourneyId, setSelectedJourneyId] = useState<string | null>(
+    null,
+  );
+
+  const [dailyStudyHoursOverride, setDailyStudyHoursOverride] = useState<
+    number | null
+  >(null);
+
+  const [targetDurationMonthsOverride, setTargetDurationMonthsOverride] =
+    useState<number | null>(null);
+
+  const [preferredLanguageOverride, setPreferredLanguageOverride] =
+    useState<PreferredLanguage | null>(null);
+
+  const [targetCompanyOverride, setTargetCompanyOverride] = useState<
+    string | null
+  >(null);
+
   const { data: workspaceResponse } = useGetWorkspaceQuery();
 
   const careerJourneyId = workspaceResponse?.data.careerJourney.id;
+
+  const dailyStudyHours =
+    dailyStudyHoursOverride ??
+    workspaceResponse?.data.careerJourney.dailyStudyHours ??
+    2;
+
+  const targetDurationMonths =
+    targetDurationMonthsOverride ??
+    workspaceResponse?.data.careerJourney.targetDurationMonths ??
+    6;
+
+  const preferredLanguage =
+    preferredLanguageOverride ?? PreferredLanguage.ENGLISH;
 
   const {
     data: latestResponse,
@@ -119,6 +155,22 @@ const CareerDiscoveryPage = () => {
     candidates.find((candidate) => candidate.status === "selected")?.id ??
     null;
 
+  const targetCompany =
+    targetCompanyOverride ??
+    (workspaceResponse?.data.careerJourney.targetCompany ||
+      (() => {
+        const selectedCandidate = candidates.find(
+          (candidate) => candidate.id === selectedCandidateId,
+        );
+        return selectedCandidate?.careerDomainName
+          ?.toLowerCase()
+          .includes("government")
+          ? selectedCandidate.careerRoleName
+              .replace(/\s+Aspirant$/i, "")
+              .trim()
+          : "";
+      })());
+
   const [startDiscovery, { isLoading: isStarting }] =
     useStartDiscoveryMutation();
 
@@ -131,6 +183,9 @@ const CareerDiscoveryPage = () => {
   ] = useGenerateDiscoveryCandidatesMutation();
 
   const [selectDiscoveryCandidate] = useSelectDiscoveryCandidateMutation();
+
+  const [updateCareerJourney, { isLoading: isSavingPreferences }] =
+    useUpdateCareerJourneyMutation();
 
   const generationRequestedRef = useRef<string | null>(null);
 
@@ -164,6 +219,8 @@ const CareerDiscoveryPage = () => {
         answer,
         answerType: "free_text",
       }).unwrap();
+
+      setSelectedCandidateOverride(null);
 
       return true;
     } catch (error) {
@@ -200,12 +257,14 @@ const CareerDiscoveryPage = () => {
     setSelectingCandidateId(candidateId);
 
     try {
-      await selectDiscoveryCandidate({
+      const selectionResponse = await selectDiscoveryCandidate({
         discoveryId: sessionId,
         candidateId,
       }).unwrap();
 
       setSelectedCandidateOverride(candidateId);
+      setSelectedJourneyId(selectionResponse.data.careerJourneyId);
+      setTargetCompanyOverride(null);
 
       const targetCandidate = candidates.find(
         (candidate) => candidate.id === candidateId,
@@ -224,17 +283,47 @@ const CareerDiscoveryPage = () => {
     }
   };
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (candidates.length > 0 && !selectedCandidateId) {
       setActionError("Choose one career direction before continuing.");
 
       return;
     }
 
-    if (careerJourneyId) {
-      navigate("/initial-assessment");
-    } else {
+    const effectiveJourneyId =
+      selectedJourneyId ?? session?.careerJourneyId ?? careerJourneyId ?? null;
+
+    if (!effectiveJourneyId) {
+      dispatch(
+        updateCareerJourneyForm({
+          dailyStudyHours,
+          targetDurationMonths,
+          preferredLanguage,
+          targetCompany,
+        }),
+      );
       navigate("/career-journey");
+      return;
+    }
+
+    setActionError(null);
+
+    try {
+      await updateCareerJourney({
+        careerJourneyId: effectiveJourneyId,
+        data: {
+          dailyStudyHours,
+          targetDurationMonths,
+          preferredLanguage,
+          ...(targetCompany.trim()
+            ? { targetCompany: targetCompany.trim() }
+            : {}),
+        },
+      }).unwrap();
+
+      navigate("/initial-assessment");
+    } catch (error) {
+      setActionError(getApiErrorMessage(error));
     }
   };
 
@@ -244,6 +333,7 @@ const CareerDiscoveryPage = () => {
 
   useEffect(() => {
     if (!sessionId || sessionStage !== "generating") {
+      generationRequestedRef.current = null;
       return;
     }
 
@@ -490,6 +580,15 @@ const CareerDiscoveryPage = () => {
             isSending={isSending || sessionFetching}
             isRestarting={isStarting}
             isGeneratingRecommendations={isGeneratingRecommendations}
+            dailyStudyHours={dailyStudyHours}
+            targetDurationMonths={targetDurationMonths}
+            preferredLanguage={preferredLanguage}
+            targetCompany={targetCompany}
+            isSavingPreferences={isSavingPreferences}
+            onDailyStudyHoursChange={setDailyStudyHoursOverride}
+            onTargetDurationChange={setTargetDurationMonthsOverride}
+            onPreferredLanguageChange={setPreferredLanguageOverride}
+            onTargetCompanyChange={setTargetCompanyOverride}
             error={actionError}
             onSend={handleSend}
             onGenerateRecommendations={handleGenerateRecommendations}

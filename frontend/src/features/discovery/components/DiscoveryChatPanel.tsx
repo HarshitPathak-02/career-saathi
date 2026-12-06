@@ -3,15 +3,15 @@ import { useEffect, useRef } from "react";
 import { AlertCircle, Loader2, Sparkles } from "lucide-react";
 
 import Button from "../../../components/ui/Button/Button";
-import Progress from "../../../components/ui/Progress/Progress";
 
 import {
   DISCOVERY_MIN_ANSWERS,
   DISCOVERY_QUICK_REPLIES,
   DISCOVERY_STAGE_LABELS,
-  getDiscoveryProgress,
   isDiscoveryWrapUp,
 } from "../constants/discovery.constants";
+
+import type { PreferredLanguage } from "../../career-setup/constants/enums";
 
 import type {
   DiscoveryCandidate,
@@ -41,6 +41,24 @@ interface DiscoveryChatPanelProps {
 
   isGeneratingRecommendations: boolean;
 
+  dailyStudyHours: number;
+
+  targetDurationMonths: number;
+
+  preferredLanguage: PreferredLanguage;
+
+  targetCompany: string;
+
+  isSavingPreferences: boolean;
+
+  onDailyStudyHoursChange: (hours: number) => void;
+
+  onTargetDurationChange: (months: number) => void;
+
+  onPreferredLanguageChange: (language: PreferredLanguage) => void;
+
+  onTargetCompanyChange: (value: string) => void;
+
   error: string | null;
 
   onSend: (answer: string) => Promise<boolean>;
@@ -63,6 +81,15 @@ const DiscoveryChatPanel = ({
   isSending,
   isRestarting,
   isGeneratingRecommendations,
+  dailyStudyHours,
+  targetDurationMonths,
+  preferredLanguage,
+  targetCompany,
+  isSavingPreferences,
+  onDailyStudyHoursChange,
+  onTargetDurationChange,
+  onPreferredLanguageChange,
+  onTargetCompanyChange,
   error,
   onSend,
   onGenerateRecommendations,
@@ -88,9 +115,15 @@ const DiscoveryChatPanel = ({
     : [];
 
   const quickReplies =
-    dynamicQuickReplies.length > 0
-      ? dynamicQuickReplies
-      : (DISCOVERY_QUICK_REPLIES[session.currentStage] ?? []);
+    session.currentStage === "completed"
+      ? [
+          "Compare my top matches",
+          "Focus on govt exams (UPSC/SSC/CDS)",
+          "Focus on tech & software paths",
+        ]
+      : dynamicQuickReplies.length > 0
+        ? dynamicQuickReplies
+        : (DISCOVERY_QUICK_REPLIES[session.currentStage] ?? []);
 
   const canRequestRecommendationsEarly =
     !isWrapUp && answerCount >= DISCOVERY_MIN_ANSWERS;
@@ -157,19 +190,14 @@ const DiscoveryChatPanel = ({
             "
           >
             <Sparkles size={13} />
-            {isWrapUp ? "Answers saved" : `Question ${answerCount + 1}`}
+            {isWrapUp ? "Matches ready" : "Unlimited AI Counselor"}
           </span>
         </div>
 
-        <Progress
-          value={getDiscoveryProgress(answerCount, isWrapUp)}
-          className="mt-4"
-        />
-
         {!isWrapUp && (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
             <p className="text-xs text-slate-500">
-              Adaptive career counseling — share concise, honest answers and ask anything you&apos;re unsure about.
+              Open-ended career counseling — chat freely until you feel clear and connected to your direction.
             </p>
 
             {canRequestRecommendationsEarly && (
@@ -189,7 +217,7 @@ const DiscoveryChatPanel = ({
                   ) : (
                     <>
                       <Sparkles size={13} />
-                      Get Career Matches Now
+                      I&apos;m Clear — Show Career Matches
                     </>
                   )}
                 </span>
@@ -248,18 +276,43 @@ const DiscoveryChatPanel = ({
       )}
 
       {isWrapUp ? (
-        <DiscoverySummary
-          stage={session.currentStage}
-          candidates={candidates}
-          selectedCandidateId={selectedCandidateId}
-          selectingCandidateId={selectingCandidateId}
-          isRestarting={isRestarting}
-          isGeneratingRecommendations={isGeneratingRecommendations}
-          onContinue={onContinue}
-          onGenerateRecommendations={onGenerateRecommendations}
-          onRestart={onRestart}
-          onSelectCandidate={onSelectCandidate}
-        />
+        <>
+          <DiscoverySummary
+            stage={session.currentStage}
+            candidates={candidates}
+            selectedCandidateId={selectedCandidateId}
+            selectingCandidateId={selectingCandidateId}
+            isRestarting={isRestarting}
+            isGeneratingRecommendations={isGeneratingRecommendations}
+            dailyStudyHours={dailyStudyHours}
+            targetDurationMonths={targetDurationMonths}
+            preferredLanguage={preferredLanguage}
+            targetCompany={targetCompany}
+            isSavingPreferences={isSavingPreferences}
+            onDailyStudyHoursChange={onDailyStudyHoursChange}
+            onTargetDurationChange={onTargetDurationChange}
+            onPreferredLanguageChange={onPreferredLanguageChange}
+            onTargetCompanyChange={onTargetCompanyChange}
+            onContinue={onContinue}
+            onGenerateRecommendations={onGenerateRecommendations}
+            onRestart={onRestart}
+            onSelectCandidate={onSelectCandidate}
+          />
+
+          {session.currentStage === "completed" && (
+            <div className="border-t border-slate-200 bg-slate-50/40 p-4 sm:p-5">
+              <p className="mb-3 text-xs font-medium text-slate-600">
+                Not sure yet or want to rethink these matches? Reply below to keep counseling without starting over.
+              </p>
+
+              <DiscoveryComposer
+                isSending={isSending}
+                quickReplies={quickReplies}
+                onSend={onSend}
+              />
+            </div>
+          )}
+        </>
       ) : (
         <div className="border-t border-slate-200 p-4 sm:p-5">
           <DiscoveryComposer

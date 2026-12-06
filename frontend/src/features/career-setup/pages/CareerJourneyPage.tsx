@@ -45,6 +45,7 @@ import {
 import {
     useCreateCareerJourneyMutation,
     useGetCareerDomainsQuery,
+    useGetCareerRolesQuery,
 } from "../api/careerSetupApi";
 
 import {
@@ -133,10 +134,21 @@ const CareerJourneyPage = () => {
         useCreateCareerJourneyMutation();
 
     const { data: domainsResponse } = useGetCareerDomainsQuery();
+    const { data: rolesResponse } = useGetCareerRolesQuery(
+        selectedDomainId ?? "",
+        { skip: !selectedDomainId }
+    );
     const selectedDomain = domainsResponse?.data?.find(
         (d) => d.id === selectedDomainId
     );
+    const selectedRole = rolesResponse?.data?.find(
+        (r) => r.id === selectedRoleId
+    );
     const isGovtExamDomain = selectedDomain?.slug === "government-exams";
+    const prefilledExamTarget =
+        isGovtExamDomain && selectedRole
+            ? selectedRole.name.replace(/\s+Aspirant$/i, "").trim()
+            : "";
 
 
     /*
@@ -196,6 +208,12 @@ const CareerJourneyPage = () => {
 
         handleSubmit,
 
+        setValue,
+
+        getValues,
+
+        getFieldState,
+
         formState: {
             errors,
         },
@@ -226,6 +244,16 @@ const CareerJourneyPage = () => {
             },
 
         });
+
+    useEffect(() => {
+        if (
+            prefilledExamTarget &&
+            !getFieldState("targetCompany").isDirty &&
+            !getValues("targetCompany")
+        ) {
+            setValue("targetCompany", prefilledExamTarget);
+        }
+    }, [prefilledExamTarget, getFieldState, getValues, setValue]);
 
 
     /*
@@ -375,6 +403,16 @@ const CareerJourneyPage = () => {
                 {/* Form Fields */}
 
                 <div className="space-y-6">
+
+                    {(selectedDomain || selectedRole) && (
+                        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                            <span className="font-semibold text-slate-900">
+                                Selected Direction:
+                            </span>{" "}
+                            <span>{selectedDomain?.name}</span>
+                            {selectedRole ? ` -> ${selectedRole.name}` : ""}
+                        </div>
+                    )}
 
                     <FormField
 

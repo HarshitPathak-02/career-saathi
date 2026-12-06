@@ -21,15 +21,15 @@ interface DiscoveryIntroProps {
 const discoveryPoints = [
   {
     icon: MessageCircle,
-    title: "Have a short conversation",
+    title: "Have an open conversation",
     description:
-      "Share what you enjoy, how you like to work, and what matters to you.",
+      "Chat freely about your interests, doubts, and trade-offs with no fixed question limit.",
   },
   {
     icon: Target,
     title: "Clarify your direction",
     description:
-      "CareerSaathi asks focused questions to understand the path that fits you.",
+      "CareerSaathi adapts to every reply—like a real mentor—until you feel confident in your path.",
   },
   {
     icon: Sparkles,
@@ -218,7 +218,7 @@ const DiscoveryIntro = ({
           >
             <div className="flex items-center gap-2 text-sm text-slate-500">
               <Clock3 size={16} />
-              Takes about 5 minutes
+              Unlimited adaptive chat · move ahead whenever you feel clear
             </div>
 
             <Button

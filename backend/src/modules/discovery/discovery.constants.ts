@@ -5,8 +5,8 @@ export const DISCOVERY_ANSWERS_COLLECTION = 'discovery_answers';
 export const DISCOVERY_CANDIDATES_COLLECTION = 'discovery_candidates';
 
 export const DISCOVERY_MIN_ANSWERS = 2;
-export const DISCOVERY_RECOMMENDED_MIN = 3;
-export const DISCOVERY_MAX_ANSWERS = 15;
+export const DISCOVERY_RECOMMENDED_MIN = 4;
+export const DISCOVERY_MAX_ANSWERS = 20;
 
 export const DISCOVERY_COVERAGE_TOPICS = [
   'current_situation',
